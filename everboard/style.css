@@ -223,3 +223,10 @@ details p a{text-decoration:underline;text-underline-offset:4px;color:var(--gree
 .kakao-callout{display:flex;align-items:center;justify-content:space-between;gap:32px;margin-top:44px;padding:30px 36px;border:2px solid var(--green);border-radius:var(--radius);background:var(--white)}.kakao-callout .eyebrow{margin-bottom:12px;letter-spacing:.02em;font-size:13px}.kakao-callout h2{font-size:24px;line-height:1.4;margin-bottom:10px}.kakao-callout p{color:var(--muted);line-height:1.7}.kakao-callout .button{flex-shrink:0}
 .copy-url code{display:block;padding:14px 18px;background:var(--white);border:1px solid var(--line);border-radius:10px;font-size:14px;overflow-wrap:anywhere;user-select:all}
 @media(max-width:800px){.kakao-callout{flex-direction:column;align-items:flex-start;gap:18px;padding:24px 22px;margin-top:30px}.kakao-callout h2{font-size:20px}}
+/* 당구장 사장님께 — 안내판 미리보기 두 장 (2026-11-28) */
+.poster-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin:24px 0}
+.poster-grid figure{margin:0}
+.poster-grid img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 8px 24px rgba(18,62,49,.08)}
+.poster-grid figcaption{margin-top:12px;font-size:15px;line-height:1.6;display:flex;flex-direction:column;gap:4px}
+.poster-grid figcaption a{font-weight:700;color:var(--green)}
+.go-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
