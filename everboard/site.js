@@ -27,33 +27,65 @@ if (toggle && nav) {
   matchMedia('(min-width: 801px)').addEventListener('change', closeMenu);
 }
 
-const tour = {
-  stats: {
-    file: 'stats-solo',
-    alt: '개인 통계 화면. 에버리지, 하이런과 최근 경기 추이.',
-    caption: '개인 통계 · 실제 앱 화면\n기간별 통계와 경기별 추이 확장은 인앱 구매 항목입니다.',
-  },
-  result: {
-    file: 'result',
-    alt: '경기 종료 화면. 득점, 이닝, 에버리지와 하이런, 이닝별 득점 격자.',
-    caption: '경기 결과 · 실제 앱 화면\n득점과 이닝별 기록을 한눈에 확인하세요.',
-  },
-  share: {
-    file: 'share-card',
-    alt: '한 판의 경기 결과를 공유하기 위한 실제 결과 카드 이미지.',
-    caption: '기록 공유 · 실제 앱 화면\n경기 기록을 이미지로 만들어 함께 나눠보세요.',
-  },
+/**
+ * 접어 둔 설명 펼치기 (2026-12-24).
+ * 앱과 자주 묻는 질문은 guide.html#members처럼 접힌 설명을 바로 가리킨다. 그 자리로 갔는데 닫혀 있으면 길을 잃은 것이라 펼쳐 보인다.
+ */
+const topics = [...document.querySelectorAll('details.topic')];
+const openTopic = (id) => {
+  const target = id ? document.getElementById(id) : null;
+  const box = target?.closest('details.topic');
+  if (!box) return;
+  box.open = true;
+  target.scrollIntoView({ behavior: 'instant' });
 };
-document.querySelectorAll('[data-tour]').forEach(button => {
-  button.addEventListener('click', () => {
-    const item = tour[button.dataset.tour];
-    const image = document.querySelector('.tour-image');
-    const caption = document.querySelector('#tour-caption');
-    if (!item || !image || !caption) return;
-    document.querySelectorAll('[data-tour]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-    image.src = `assets/${item.file}.png`;
-    image.alt = item.alt;
-    caption.textContent = item.caption;
+if (topics.length) {
+  const fromHash = () => openTopic(decodeURIComponent(location.hash.slice(1)));
+  addEventListener('hashchange', fromHash);
+  fromHash();
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href*="#"]');
+    if (link && link.pathname === location.pathname && link.hash === location.hash) openTopic(decodeURIComponent(link.hash.slice(1)));
+  });
+  const all = document.querySelector('.open-all');
+  if (all) {
+    all.hidden = false;
+    all.addEventListener('click', () => {
+      const open = topics.some(t => !t.open);
+      topics.forEach(t => { t.open = open; });
+      all.textContent = open ? '모두 접기' : '모두 펼치기';
+    });
+  }
+  addEventListener('beforeprint', () => topics.forEach(t => { t.open = true; }));
+}
+
+/**
+ * 카톡 파일 여는 법 — 지금 쓰는 폰의 순서만 먼저 보인다 (2026-12-24). 자바스크립트가 꺼져 있으면 둘 다 보인다.
+ * #android·#iphone 주소로 오면 그쪽을 연다.
+ */
+const phones = document.querySelector('[data-phones]');
+if (phones) {
+  const buttons = [...phones.querySelectorAll('[data-phone]')];
+  const parts = [...phones.querySelectorAll('[data-for]')];
+  const show = (os) => {
+    parts.forEach(p => { p.hidden = p.dataset.for !== os; });
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.phone === os)));
+  };
+  const byHash = () => ({ '#android': 'android', '#iphone': 'ios' })[location.hash];
+  phones.querySelectorAll('.phones-ask,.phones-pick').forEach(el => { el.hidden = false; });
+  buttons.forEach(b => b.addEventListener('click', () => show(b.dataset.phone)));
+  show(byHash() ?? (document.documentElement.dataset.os === 'ios' ? 'ios' : 'android'));
+  const go = () => { const os = byHash(); if (os) { show(os); document.querySelector(location.hash).scrollIntoView({ behavior: 'instant' }); } };
+  addEventListener('hashchange', go);
+  document.addEventListener('click', (event) => { if (event.target.closest('a[href="#iphone"],a[href="#android"]')) setTimeout(go); });
+  if (byHash()) go();
+}
+
+document.querySelectorAll('[data-copy]').forEach((button) => {
+  if (!navigator.clipboard) return;
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(button.dataset.copy); button.textContent = '복사했습니다. 단톡방에 붙여 넣으세요'; } catch { button.textContent = '복사하지 못했습니다. 위 주소를 길게 눌러 복사하세요'; }
   });
 });
 
