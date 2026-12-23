@@ -89,6 +89,18 @@ document.querySelectorAll('[data-copy]').forEach((button) => {
   });
 });
 
+// 핸디 어림: 에버리지 × 이닝 (표와 같은 셈, scripts/answers.mjs)
+const hdCalc = document.querySelector('#hd-calc');
+if (hdCalc) {
+  const update = () => {
+    const avg = Number(hdCalc.elements.avg.value);
+    const ok = hdCalc.elements.avg.value !== '' && Number.isFinite(avg) && avg > 0;
+    hdCalc.elements.result.value = ok ? `${Math.round(avg * Number(hdCalc.elements.innings.value))}점` : '-';
+  };
+  hdCalc.addEventListener('input', update);
+  hdCalc.addEventListener('submit', event => event.preventDefault());
+}
+
 const calc = document.querySelector('#avg-calc');
 if (calc) {
   // 앱과 같은 셈이다: 3쿠션은 소수 셋째 자리, 4구는 10점을 1개로 세어 소수 둘째 자리.
