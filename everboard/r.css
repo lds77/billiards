@@ -1,0 +1,58 @@
+@charset "UTF-8";
+/* 경기 결과 쪽(r.html)의 모양 — 폰에서 한 손으로 본다. 색은 style.css와 같다. 바깥 글꼴을 부르지 않는다. */
+:root{--paper:#f7f6f0;--ink:#192f27;--muted:#56645b;--green:#17523e;--deep:#123e31;--line:#dce0d5;--white:#fff;--wash:#e7efe6}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:640px;padding:18px 16px 40px;background:var(--paper);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+h1,h2,h3,p{margin:0}
+a{color:var(--green)}
+b,i{font-style:normal}
+:focus-visible{outline:3px solid #b6502e;outline-offset:3px}
+header{display:flex;align-items:center;gap:11px;margin-bottom:18px}
+header img{width:34px;height:34px;border-radius:9px}
+.brand{display:block;font-size:13px;font-weight:700;color:var(--muted);line-height:1.3}
+h1{font-size:22px;font-weight:800;line-height:1.3}
+main{display:grid;gap:14px;min-height:220px;align-content:start}
+.what{color:var(--muted);font-size:15px;font-weight:600}
+.wait,.error{padding:36px 8px;text-align:center}
+.error{color:#a32e1d;font-weight:600;line-height:1.7}
+.small{color:var(--muted);font-size:14px;line-height:1.6}
+
+.game{display:grid;gap:10px;min-width:0}
+.game-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px}
+.game-head h2{font-size:16px;font-weight:800;color:var(--green)}
+.game-head time{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.team{display:flex;align-items:baseline;gap:10px;padding:6px 4px 0;font-size:16px;font-variant-numeric:tabular-nums}
+.player{display:grid;gap:10px;min-width:0;padding:14px;background:var(--white);border:1px solid var(--line);border-radius:14px}
+.player.first{border-color:var(--green)}
+.name{display:flex;align-items:center;gap:9px;min-width:0}
+.name h3{font-size:18px;font-weight:800;line-height:1.35;min-width:0}
+/* 흰 공은 흰 카드에서 사라진다 — 테두리를 두른다(앱의 ballRing과 같은 이유) */
+.dot{flex:none;width:14px;height:14px;border-radius:50%;border:1px solid #808a83}
+.suji{flex:none;font-size:13px;font-weight:700;color:var(--muted)}
+.rank{flex:none;margin-left:auto;font-size:15px;font-weight:800;color:var(--muted)}
+.first .rank{color:var(--green)}
+.stats{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px}
+.stat span{display:block;font-size:12px;color:var(--muted);line-height:1.4;white-space:nowrap}
+.stat b{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* 한 줄에 10이닝 — 앱의 이닝 격자(InningGrid)와 같다. 두 번째 줄이 곧 11이닝이다. */
+.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;row-gap:7px;text-align:center;font-variant-numeric:tabular-nums}
+.cell{min-width:0;border:1px solid var(--line);border-radius:5px;background:#fbfbf8;overflow:hidden;line-height:1.35}
+.cell .no{display:block;font-size:10px;color:var(--muted);border-bottom:1px solid var(--line)}
+.cell b{display:block;padding:3px 0;font-size:15px;font-weight:600;color:#6b776f}
+.cell b.long{font-size:11px;line-height:20px}
+.cell i{display:block;min-height:14px;font-size:10px;font-weight:800;color:#8a4b08}
+.scored .no{background:var(--wash)}
+.scored b{font-weight:800;color:var(--ink)}
+.high{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.goal .no{background:var(--green);color:#fff;font-weight:800}
+
+.keep{display:grid;gap:10px;margin-top:6px;padding:16px;background:var(--wash);border-radius:14px}
+.keep h2{font-size:18px;font-weight:800}
+.button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:100%;min-height:54px;padding:9px 14px;border:1.5px solid var(--green);border-radius:11px;background:var(--white);color:var(--green);font:inherit;text-align:center;text-decoration:none;cursor:pointer}
+.button b{font-size:17px;font-weight:800;line-height:1.35}
+.button span{font-size:13px;line-height:1.35}
+.button.main{background:var(--green);color:#fff}
+
+footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.7}
+footer p+p{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px}
