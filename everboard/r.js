@@ -199,8 +199,9 @@
     return 'server';
   }
 
-  const docUrl = ({ project, apiKey }, docId) =>
-    `https://firestore.googleapis.com/v1/projects/${project}/databases/(default)/documents/qr/${docId}?key=${encodeURIComponent(apiKey)}`;
+  // 웹 키는 싣지 않는다 (2026-12-25). 규칙이 허락하는 읽기에는 키가 필요 없고(실제 서버로 확인), 공개 저장소에 두면 깃허브가 「비밀 노출」 알림을 보낸다.
+  const docUrl = ({ project }, docId) =>
+    `https://firestore.googleapis.com/v1/projects/${project}/databases/(default)/documents/qr/${docId}`;
 
   /** 덩어리 → 압축된 기록. 암호 풀기는 브라우저의 AES-GCM이 한다. */
   async function unseal(blob, docId, key, subtle) {
@@ -368,7 +369,7 @@
   const lang = languageOf(navigator.languages?.length ? navigator.languages : navigator.language);
   const w = WORDS[lang];
   document.documentElement.lang = lang;
-  const { project, apiKey, store, home, policy } = document.body.dataset;
+  const { project, store, home, policy } = document.body.dataset;
   const main = document.getElementById('result');
   const device = deviceOf(navigator);
 
@@ -489,7 +490,7 @@
     try {
       const saved = keep.get(code.docId);
       if (saved) { render(saved); return; }
-      const packed = await fetchPacked({ project, apiKey }, code, { fetch: (...a) => fetch(...a), subtle: crypto.subtle });
+      const packed = await fetchPacked({ project }, code, { fetch: (...a) => fetch(...a), subtle: crypto.subtle });
       render(packed);
       keep.set(code.docId, packed);
     } catch (e) {
