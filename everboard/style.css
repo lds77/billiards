@@ -325,9 +325,13 @@ details p a{text-decoration:underline;text-underline-offset:4px;color:var(--gree
 .hero-foot{font-size:14px}
 .facts-inner{font-size:15px}.facts-inner span::before,.facts-inner span+span::before{content:none}.facts-inner span+span{padding-left:28px;border-left:1px solid var(--line)}
 
-/* 연습 점수판 바로 아래 — 설치 없이 쓰는 웹 점수판(board.html)으로. 스토어 단추(채운 초록)보다 조용하게 테두리만 두른다 */
-.board-go{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;min-height:52px;margin-top:16px;padding:10px 16px;border:1px solid #6f9581;border-radius:12px;color:#e4eeb5;font-size:16px;font-weight:700;line-height:1.4;text-align:center}
-.board-go:hover{border-color:#e4eeb5}
+/* 소개 영상 (2026-12-25) */
+.film{display:grid;grid-template-columns:.62fr 1fr;gap:40px;align-items:center;padding-block:72px 0}
+.film h2{font-size:clamp(28px,2.75vw,36px)}
+.film .section-lead{margin-top:16px}
+.film-note{margin-top:12px;color:var(--muted);font-size:15px}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:18px;background:var(--deep)}
+@media(max-width:800px){.film{grid-template-columns:1fr;gap:22px;padding-block:52px 0}.film video{border-radius:14px}}
 
 /* 질문으로 고르는 길 */
 .asks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
