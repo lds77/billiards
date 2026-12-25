@@ -333,6 +333,10 @@ details p a{text-decoration:underline;text-underline-offset:4px;color:var(--gree
 .film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:18px;background:var(--deep)}
 @media(max-width:800px){.film{grid-template-columns:1fr;gap:22px;padding-block:52px 0}.film video{border-radius:14px}}
 
+/* 연습 점수판 바로 아래 — 설치 없이 쓰는 웹 점수판(board.html)으로. 스토어 단추(채운 초록)보다 조용하게 테두리만 두른다 */
+.board-go{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;min-height:52px;margin-top:16px;padding:10px 16px;border:1px solid #6f9581;border-radius:12px;color:#e4eeb5;font-size:16px;font-weight:700;line-height:1.4;text-align:center}
+.board-go:hover{border-color:#e4eeb5}
+
 /* 질문으로 고르는 길 */
 .asks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .ask{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px 46px 22px 22px;border:1px solid var(--line);border-radius:14px;background:var(--white);transition:border-color .2s}
