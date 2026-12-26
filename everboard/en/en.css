@@ -1,0 +1,14 @@
+/* 영어 사용법에만 쓰는 모양 (2026-12-25). 한국어 쪽의 style.css는 건드리지 않는다. */
+body{letter-spacing:0;word-break:normal;font-family:Inter,"Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,sans-serif}
+h1,h2,h3{letter-spacing:-.02em}
+.brand{letter-spacing:-.02em}
+.other-language{font-size:15px;color:var(--muted);text-decoration:underline;text-underline-offset:4px;padding:10px 0}
+.article-body b{color:var(--ink);font-weight:650}
+.article-body th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);font-weight:650}
+.article-body td{vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);color:#526358}
+.shots{display:flex;flex-wrap:wrap;gap:16px;margin-block:22px 30px}
+.shots figure{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0d1a14}
+.shots .tall{width:min(230px,calc(50% - 8px))}
+.shots .wide{width:100%;max-width:560px}
+.shots img{width:100%}
+@media (max-width:760px){.article-toc{display:none}.article-body>section{padding-block:34px}}
