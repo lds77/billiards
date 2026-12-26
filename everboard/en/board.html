@@ -1,0 +1,2281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Billiards Scoreboard Online for 3-Cushion · No Install — Everboard</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A 3-cushion billiards scoreboard that runs right here in your browser. No install, no sign-up. For one to five players: tap to score, and innings, average and high run are counted for you.">
+<link rel="canonical" href="https://lds77.github.io/billiards/everboard/en/board.html"><link rel="alternate" hreflang="ko" href="https://lds77.github.io/billiards/everboard/board.html"><link rel="alternate" hreflang="en" href="https://lds77.github.io/billiards/everboard/en/board.html"><link rel="alternate" hreflang="tr" href="https://lds77.github.io/billiards/everboard/tr/board.html"><link rel="alternate" hreflang="es" href="https://lds77.github.io/billiards/everboard/es/board.html"><link rel="alternate" hreflang="vi" href="https://lds77.github.io/billiards/everboard/vi/board.html"><link rel="alternate" hreflang="nl" href="https://lds77.github.io/billiards/everboard/nl/board.html"><link rel="alternate" hreflang="de" href="https://lds77.github.io/billiards/everboard/de/board.html"><link rel="alternate" hreflang="fr" href="https://lds77.github.io/billiards/everboard/fr/board.html"><link rel="alternate" hreflang="x-default" href="https://lds77.github.io/billiards/everboard/en/board.html">
+<link rel="icon" type="image/png" sizes="96x96" href="../assets/icon-96.png"><link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Everboard"><meta property="og:title" content="Billiards Scoreboard Online for 3-Cushion · No Install — Everboard"><meta property="og:description" content="A 3-cushion billiards scoreboard that runs right here in your browser. No install, no sign-up. For one to five players: tap to score, and innings, average and high run are counted for you."><meta property="og:url" content="https://lds77.github.io/billiards/everboard/en/board.html"><meta property="og:image" content="https://lds77.github.io/billiards/everboard/assets/en/social.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Billiards Scoreboard Online for 3-Cushion · No Install — Everboard"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Billiards Scoreboard Online for 3-Cushion · No Install","description":"A 3-cushion billiards scoreboard that runs right here in your browser. No install, no sign-up. For one to five players: tap to score, and innings, average and high run are counted for you.","url":"https://lds77.github.io/billiards/everboard/en/board.html","inLanguage":"en","applicationCategory":"SportsApplication","operatingSystem":"Any","browserRequirements":"JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-26","publisher":{"@id":"https://lds77.github.io/billiards/everboard/#org"},"isPartOf":{"@type":"WebSite","name":"Everboard","url":"https://lds77.github.io/billiards/everboard/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Everboard","item":"https://lds77.github.io/billiards/everboard/"},{"@type":"ListItem","position":2,"name":"Web scoreboard","item":"https://lds77.github.io/billiards/everboard/en/board.html"}]}</script>
+<meta name="theme-color" content="#0D1A14">
+<meta name="format-detection" content="telephone=no">
+<style>
+:root {
+--ground: #0D1A14; --surface: #1A2A22; --alt: #26382F; --rim: #42574C;
+--text: #EDF2EF; --mid: #BCC7C1; --dim: #96A49D; --cloth: #3FBB85; --on-cloth: #06120C; --bad: #E4614F;
+color-scheme: dark;
+}
+* { box-sizing: border-box; min-width: 0; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--ground); color: var(--text); }
+body {
+position: fixed; top: 0; right: 0; bottom: 0; left: 0;
+font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", Roboto, "Segoe UI", "Malgun Gothic", sans-serif;
+-webkit-text-size-adjust: 100%; text-size-adjust: 100%; word-break: keep-all;
+-webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+button, input { font: inherit; color: inherit; border: 0; background: none; border-radius: 0; }
+button { cursor: pointer; touch-action: manipulation; white-space: nowrap; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+.icon { width: 1em; height: 1em; flex: none; }
+.defs { position: absolute; }
+h1, .hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#zoom { position: absolute; visibility: hidden; width: 10em; height: 1px; font-size: 10px; }
+#edges { position: absolute; visibility: hidden; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.old { position: absolute; top: 30%; left: 24px; right: 24px; text-align: center; }
+.old a { display: block; margin-top: 12px; color: var(--cloth); }
+.app { position: absolute; touch-action: none; top: env(safe-area-inset-top); right: env(safe-area-inset-right); bottom: env(safe-area-inset-bottom); left: env(safe-area-inset-left); }
+.panel, .bar, .box, #pass, .act { position: absolute; }
+.panel {
+overflow: hidden;
+padding: var(--pad-t) var(--pad-x) var(--pad-b); border: var(--ring) solid var(--edge); border-radius: 12px; background: var(--bg); color: var(--ink);
+}
+.panel > * { position: relative; pointer-events: none; }
+.panel > .hit { position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; pointer-events: auto; }
+.panel > .ring { position: absolute; top: 0; right: 0; bottom: 0; left: 0; border: var(--ring-in) solid var(--edge-in); }
+.hit:active { background: rgba(0, 0, 0, .07); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 6px; height: var(--top-h); }
+.name { display: flex; align-items: center; justify-content: flex-start; gap: 5px; flex: 0 1 auto; height: 100%; overflow: hidden; font-size: var(--fs-name); font-weight: 700; line-height: var(--top-h); text-align: left; text-overflow: ellipsis; }
+.fresh .name { position: relative; pointer-events: auto; padding-right: 8px; }
+.fresh .name span { overflow: hidden; text-overflow: ellipsis; }
+.name .icon { width: .72em; height: .72em; opacity: .6; }
+.app:not(.fresh) .name { display: block; }
+.goal { flex: none; color: var(--soft); font-size: var(--fs-goal); font-weight: 600; font-variant-numeric: tabular-nums; }
+.goal.chip { padding: 0 6px; border-radius: 6px; background: var(--chip); color: var(--ink); font-weight: 800; }
+.meta { display: flex; gap: .8em; height: var(--meta-h); overflow: hidden; color: var(--soft); font-size: var(--fs-meta); line-height: var(--meta-h); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.nometa .meta { display: none; }
+.fresh .meta { visibility: hidden; }
+.score { display: flex; align-items: center; justify-content: center; height: var(--score-h); overflow: hidden; }
+.num { font-size: var(--fs-score); font-weight: 800; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.num.pop { animation: pop .16s ease-out; }
+@keyframes pop { from { transform: scale(1.12); } }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 6px; }
+.info { display: flex; align-items: center; justify-content: center; gap: 7px; flex: 0 0 100%; height: var(--info-h); overflow: hidden; white-space: nowrap; }
+.remain { font-size: var(--fs-remain); font-weight: 700; font-variant-numeric: tabular-nums; }
+.remain.tip { padding: 0 .8em; border-radius: 99px; background: var(--chip); font-size: var(--fs-tip); line-height: 1.6; }
+.run { color: var(--soft); font-size: var(--fs-run); font-weight: 600; font-variant-numeric: tabular-nums; }
+.step, .extra, .set { position: relative; pointer-events: auto; flex: none; height: var(--step-h); border: 1.5px solid var(--line); border-radius: 9px; font-size: var(--fs-button); font-weight: 800; line-height: 1; }
+.step { width: var(--step-w); font-size: calc(var(--fs-button) * 1.45); font-weight: 700; }
+.step::after { content: ""; position: absolute; top: -6px; right: -3px; bottom: -8px; left: -3px; }
+.step:active, .extra:active, .set:active { background: rgba(0, 0, 0, .14); }
+.step:disabled { opacity: .3; pointer-events: none; }
+.extra { width: var(--extra-w); overflow: hidden; }
+.finishing .extra { flex: 1 1 0; width: 0; font-size: var(--fs-finish); border-color: var(--ink); background: var(--chip); }
+.set { display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 60%; max-width: 100%; padding: 0 12px; font-variant-numeric: tabular-nums; }
+.set .icon { width: .85em; height: .85em; opacity: .65; }
+.nudge .extra { animation: nudge .3s; }
+@keyframes nudge { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.merged .foot { flex-wrap: nowrap; height: var(--step-h); }
+.merged .info { flex: 1 1 0; height: var(--step-h); order: 2; }
+.merged .minus { order: 1; }
+.merged .plus { order: 3; }
+.merged .extra { order: 4; }
+.merged .finishing .info { display: none; }
+.merged.fresh .foot { position: static; }
+.merged.fresh .info { position: absolute; top: calc(var(--pad-t) + var(--top-h)); right: 0; left: 0; height: var(--tip-h); }
+.merged.fresh .remain:not(.tip) { display: none; }
+.bar { border: 1px solid var(--rim); border-radius: 12px; background: var(--surface); }
+.side .bar { display: none; }
+.box { padding: 5px; border: 1px solid var(--rim); border-radius: 10px; background: var(--alt); }
+.fresh .playing, .app:not(.fresh) .setup { display: none; }
+.setup > * { position: absolute; font-size: calc(14px * var(--bk)); }
+#kinds { font-size: calc(var(--fs-kind) * 1px * var(--bk)); }
+.seg { display: flex; border-radius: 9px; background: var(--ground); overflow: hidden; }
+.seg button { flex: 1 1 0; height: 100%; padding: 0 4px; color: var(--mid); font-weight: 700; }
+.seg button[aria-pressed="true"] { background: var(--cloth); color: var(--on-cloth); }
+.seg.one { align-items: center; justify-content: center; background: none; color: var(--text); font-weight: 700; }
+#people { display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+#fewer, #morePeople, #rules { border: 1px solid var(--rim); border-radius: 9px; background: var(--surface); font-weight: 700; }
+#fewer, #morePeople { font-size: calc(18px * var(--bk)); line-height: 1; }
+#fewer:disabled, #morePeople:disabled { opacity: .35; }
+#rules { color: var(--mid); font-size: calc(var(--fs-rules) * 1px * var(--bk)); }
+.playing { display: flex; align-items: center; justify-content: center; gap: calc(18px * var(--bk)); height: 100%; }
+.side .playing { flex-direction: column; gap: calc(6px * var(--bk)); }
+.inningbox, .clockbox { display: flex; align-items: center; gap: calc(8px * var(--bk)); white-space: nowrap; }
+.playing span { color: var(--mid); font-size: calc(12px * var(--bk)); }
+.playing b { font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+#inning { font-size: calc(32px * var(--bk)); }
+.side #inning { font-size: calc(38px * var(--bk)); }
+#clock { font-size: calc(22px * var(--bk)); }
+#bigger { display: flex; align-items: center; justify-content: center; width: calc(38px * var(--bk)); height: calc(38px * var(--bk)); color: var(--mid); font-size: calc(20px * var(--bk)); }
+#pass { border-radius: 10px; background: var(--cloth); color: var(--on-cloth); font-size: calc(var(--fs-pass) * 1px * var(--bk)); font-weight: 800; }
+#pass:active { background: #58cf9b; }
+#pass:disabled { opacity: .35; }
+.act { border: 1px solid var(--rim); border-radius: 10px; background: var(--alt); color: var(--mid); font-size: calc(var(--fs-act) * 1px * var(--bk)); font-weight: 700; }
+.act:active { background: var(--rim); }
+.act:disabled { opacity: .35; }
+.result { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 5; display: flex; justify-content: center; background: rgba(0, 0, 0, .72);
+padding: calc(8px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left)); }
+.over { display: flex; flex-direction: column; width: 100%; max-width: 640px; border: 1px solid var(--rim); border-radius: 16px; background: var(--surface); overflow: hidden; }
+.overhead { position: relative; flex: none; padding: 12px 120px 10px 16px; }
+.overhead h2 { font-size: 24px; line-height: 1.2; }
+.overhead p { color: var(--dim); font-size: 14px; }
+#overUndo { position: absolute; top: 14px; right: 14px; width: 92px; height: 44px; border: 1px solid var(--rim); border-radius: 10px; background: var(--alt); color: var(--mid); font-size: 14px; font-weight: 700; }
+.cards { flex: 1 1 auto; min-height: 0; padding: 0 12px 12px; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.card { padding: 12px; border: 1.5px solid var(--rim); border-radius: 12px; background: var(--alt); }
+.card + .card { margin-top: 10px; }
+.card.win { border-color: var(--cloth); }
+.cardhead { display: flex; align-items: center; gap: 9px; }
+.dot { flex: none; width: 13px; height: 13px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0, 0, 0, .45); }
+.who { display: flex; align-items: center; gap: 6px; min-height: 40px; margin: -6px 0; font-size: 19px; font-weight: 800; overflow: hidden; }
+.who span { overflow: hidden; text-overflow: ellipsis; }
+.who .icon { width: 14px; height: 14px; color: var(--dim); }
+.cardhead small { flex: none; color: var(--mid); font-size: 13px; font-weight: 600; }
+.cardhead em { margin-left: auto; flex: none; color: var(--dim); font-style: normal; font-weight: 700; }
+.win .cardhead em { color: var(--cloth); }
+.card dl { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 6px 0 10px; }
+.card dt { color: var(--dim); font-size: 12.5px; line-height: 1.4; }
+.card dd { font-size: 20px; font-weight: 800; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cells { display: flex; flex-wrap: wrap; gap: 6px 0; list-style: none; }
+.cells li { width: calc(9.98% - 3px); margin-right: 3px; border: 1px solid #D5DED8; border-radius: 5px; background: #E4EBE6; color: #111815; text-align: center; overflow: hidden; }
+.cells i { display: block; border-bottom: 1px solid #D5DED8; color: #48554E; font-size: 10px; font-style: normal; line-height: 14px; font-variant-numeric: tabular-nums; }
+.cells b { display: block; font-size: 15px; font-weight: 800; line-height: 24px; font-variant-numeric: tabular-nums; }
+.cells b.small { font-size: 11px; }
+.cells small { display: block; min-height: 12px; color: #7A5206; font-size: 9.5px; font-weight: 800; line-height: 12px; }
+.overfoot { display: flex; flex-direction: column; gap: 10px; flex: none; padding: 10px 12px 12px; border-top: 1px solid var(--rim); }
+.overfoot .go { flex: none; }
+.offer { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.offer.first { justify-content: space-between; }
+.offer p { color: var(--mid); font-size: 14px; line-height: 1.45; }
+.offerbtn { flex: none; height: 44px; padding: 0 14px; border: 1px solid var(--rim); border-radius: 10px; color: var(--text); font-size: 14px; font-weight: 700; line-height: 42px; text-decoration: none; white-space: nowrap; }
+.quiet { padding: 4px 12px; color: var(--dim); font-size: 14px; }
+.go { height: 52px; padding: 0 20px; border-radius: 11px; background: var(--cloth); color: var(--on-cloth); font-size: 17px; font-weight: 800; }
+.plain { height: 50px; padding: 0 20px; border: 1px solid var(--rim); border-radius: 11px; font-size: 16px; font-weight: 700; }
+.go:active { background: #58cf9b; }
+.veil { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 9; display: flex; align-items: flex-start; justify-content: center; background: rgba(0, 0, 0, .66); overflow-y: auto;
+padding: calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left)); }
+.sheet { width: 100%; max-width: 460px; margin: auto; padding: 14px 16px 16px; border: 1px solid var(--rim); border-radius: 16px; background: var(--surface); }
+.high .sheet { margin-top: 0; }
+.sheethead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.sheethead h2 { font-size: 19px; }
+.x { display: flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; margin: -4px -10px -4px 0; color: var(--mid); font-size: 20px; }
+.hint, .links, .was { margin-top: 12px; color: var(--dim); font-size: 14px; }
+.was { margin: 0 0 14px; color: var(--mid); font-size: 16px; font-variant-numeric: tabular-nums; }
+.links { display: flex; gap: 18px; margin-top: 6px; }
+.links a { padding: 6px 0; color: var(--mid); }
+.links.other { flex-wrap: wrap; gap: 0 16px; margin-top: 0; }
+.stack button, .stack a { display: block; width: 100%; }
+.stack a { line-height: 48px; text-align: center; text-decoration: none; }
+.stack > * + * { margin-top: 9px; }
+.nameform { display: flex; gap: 8px; }
+.nameform input { flex: 1 1 auto; height: 52px; padding: 0 14px; border: 1.5px solid var(--rim); border-radius: 11px; background: var(--ground); font-size: 18px; -webkit-user-select: text; user-select: text; }
+.nameform input:focus { outline: none; border-color: var(--cloth); }
+.tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+.tab { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 0 6px; flex: 1 1 0; padding: 6px 7px; border: 1.5px solid var(--rim); border-radius: 10px; color: var(--mid); font-size: 12px; text-align: left; overflow: hidden; }
+.tab .dot { width: 10px; height: 10px; }
+.tab span { flex: 0 0 100%; overflow: hidden; text-overflow: ellipsis; }
+.tab b { font-size: 18px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.tab[aria-pressed="true"] { border-color: var(--cloth); background: var(--alt); color: var(--text); }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chips button { flex: 1 0 calc(25% - 7px); height: 48px; border: 1px solid var(--rim); border-radius: 10px; background: var(--alt); font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.chips button[aria-pressed="true"] { border-color: var(--cloth); background: var(--cloth); color: var(--on-cloth); }
+.fine { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.fine b { min-width: 58px; font-size: 24px; text-align: center; font-variant-numeric: tabular-nums; }
+.round { flex: none; width: 52px; height: 52px; border: 1px solid var(--rim); border-radius: 11px; background: var(--alt); font-size: 24px; line-height: 1; }
+.fine .go { flex: 1 1 auto; }
+.rule { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; padding: 10px 0; border-bottom: 1px solid #2F4238; }
+.rule > div:first-child { flex: 1 1 130px; }
+.rule b { display: block; font-size: 16px; }
+.rule small { display: block; color: var(--dim); font-size: 13px; line-height: 1.4; }
+.rule .seg { flex: 0 1 auto; }
+.rule .seg button { min-width: 54px; min-height: 44px; padding: 0 10px; font-size: 15px; }
+.note { position: absolute; top: calc(8px + env(safe-area-inset-top)); left: 12px; right: 12px; z-index: 12; display: flex; align-items: center; gap: 10px; max-width: 480px; margin: 0 auto; padding: 4px 4px 4px 14px; border-radius: 12px; background: var(--text); color: var(--ground); font-size: 14px; line-height: 1.4; box-shadow: 0 6px 24px rgba(0, 0, 0, .4); }
+.note span { flex: 1 1 auto; padding: 6px 0; }
+.note a { flex: none; padding: 10px 4px; color: #0F6B45; font-weight: 700; }
+.note .x { margin: 0; color: #48554E; }
+html:not([lang="ko"]) .stack > * { height: auto; min-height: 50px; padding: 12px 14px; line-height: 1.3; white-space: normal; }
+@media (max-width: 760px) and (max-height: 480px) { html:not([lang="ko"]) .offer p { display: none; } }
+@media (min-width: 560px) and (max-height: 480px) {
+.over { max-width: 900px; }
+.overhead { padding: 8px 10px 8px 14px; }
+.overhead h2 { display: inline; font-size: 20px; }
+.overhead p { display: inline; margin-left: 10px; }
+.cards { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px; }
+.card { flex: 1 1 240px; }
+.card + .card { margin-top: 0; }
+.overfoot { flex-direction: row; align-items: center; padding: 8px 12px; }
+.offer { flex: 1 1 auto; justify-content: flex-start; }
+.go { height: 46px; }
+#overUndo { top: 3px; right: 10px; height: 36px; }
+.sheet { max-width: 640px; padding: 8px 16px 12px; }
+.chips button { flex-basis: calc(16.6% - 7px); height: 44px; }
+.tabs { margin-bottom: 8px; }
+.fine { margin-top: 8px; }
+.fine + .hint { display: none; }
+}
+@media (min-width: 900px) and (min-height: 481px) {
+.over { max-width: 860px; margin: auto 0; max-height: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body>
+<h1>Billiards Scoreboard Online for 3-Cushion · No Install — Everboard</h1>
+<svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="i-big" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+</defs></svg>
+<i id="zoom" aria-hidden="true"></i><i id="edges" aria-hidden="true"></i>
+<main id="app" class="app" hidden>
+  <div id="bar" class="bar"></div>
+  <div id="box" class="box">
+    <div class="setup">
+      <div id="kinds" class="seg" role="group" aria-label="Game type"><button type="button" id="three">3-Cushion</button><button type="button" id="four">4-Ball</button></div>
+      <button type="button" id="fewer" aria-label="Fewer players">−</button><b id="people"></b><button type="button" id="morePeople" aria-label="More players">＋</button>
+      <button type="button" id="rules">Rules</button>
+    </div>
+    <div class="playing">
+      <div class="inningbox"><span id="inningWord"></span><b id="inning"></b></div>
+      <div class="clockbox"><span id="clockWord">Time</span><b id="clock">0:00</b><button type="button" id="bigger" aria-label="Full screen" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-big"/></svg></button></div>
+    </div>
+  </div>
+  <button type="button" id="pass">End turn</button>
+  <button type="button" id="undo" class="act">Undo</button>
+  <button type="button" id="end" class="act">Finish</button>
+</main>
+<div id="result" class="result" role="dialog" aria-modal="true" aria-labelledby="overTitle" hidden>
+  <div class="over">
+    <div class="overhead"><div><h2 id="overTitle"></h2><p id="overLine"></p></div><button type="button" id="overUndo">Undo</button></div>
+    <div id="cards" class="cards"></div>
+    <div class="overfoot"><div id="offer" class="offer"></div><button type="button" id="next" class="go">Next game</button></div>
+  </div>
+</div>
+<div id="veil" class="veil" hidden><div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></div></div>
+<div id="note" class="note" role="status" hidden></div>
+<p id="live" class="hide" aria-live="polite"></p>
+<p id="old" class="old" hidden>The scoreboard cannot open in this browser. Please use Chrome or Safari.</p>
+<noscript><p class="old">Turn on JavaScript in your browser to use the scoreboard.</p></noscript>
+<script>
+(() => {
+'use strict';
+const placeholderName = (n) => String(n);
+const DISCIPLINE = {
+THREE_CUSHION: '3c',
+FOUR_BALL: '4b',
+STRAIGHT: 'straight',
+BALKLINE: 'balkline',
+ONE_CUSHION: '1c',
+};
+const TABLE_SIZE = { LARGE: 'large', MEDIUM: 'medium' };
+const FORMAT = { SINGLE: 'single', DOUBLE: 'double' };
+const ON_DRAW = { DRAW: 'draw', SHOOTOUT: 'shootout' };
+const EVENT = {
+SCORE: 'score',
+MISS: 'miss',
+ADJUST: 'adjust',
+FOUL: 'foul',
+TIMEOUT: 'timeout',
+UNDO: 'undo',
+BANK: 'bank',
+CUSHION: 'cushion',
+STOP: 'stop',
+};
+const END_REASON = {
+TARGET: 'target',
+SHOOTOUT: 'shootout',
+ALL_FINISHED: 'allFinished',
+INNING_LIMIT: 'inningLimit',
+STOPPED: 'stopped',
+TIME_LIMIT: 'timeLimit',
+};
+const STOP_BY = { TIME: 1, TIME_ROUND: 2 };
+const TURN_TIMER_LIMITS = { min: 10, max: 300 };
+function clampTurnTimer(sec) {
+const n = Math.round(Number(sec));
+if (!Number.isFinite(n) || n <= 0) return 0;
+return Math.min(TURN_TIMER_LIMITS.max, Math.max(TURN_TIMER_LIMITS.min, n));
+}
+const INNING_LIMIT_LIMITS = { min: 5, max: 99 };
+function clampInningLimit(innings) {
+const n = Math.round(Number(innings));
+if (!Number.isFinite(n) || n <= 0) return 0;
+return Math.min(INNING_LIMIT_LIMITS.max, Math.max(INNING_LIMIT_LIMITS.min, n));
+}
+const TIME_LIMIT_LIMITS = { min: 5, max: 180 };
+function clampTimeLimit(minutes) {
+const n = Math.round(Number(minutes));
+if (!Number.isFinite(n) || n <= 0) return 0;
+return Math.min(TIME_LIMIT_LIMITS.max, Math.max(TIME_LIMIT_LIMITS.min, n));
+}
+const DEFAULT_RULE = {
+format: FORMAT.SINGLE,
+equalizingInning: false,
+inningLimit: null,
+timeLimitMin: null,
+onDraw: ON_DRAW.DRAW,
+turnTimerSec: 0,
+bankShotPoints: 1,
+firstPlayerBall: 'yellow',
+finishCushion: 0,
+finishBank: 0,
+};
+function hasFinishRule(rule = DEFAULT_RULE) {
+return (rule.finishCushion ?? 0) > 0 || (rule.finishBank ?? 0) > 0;
+}
+function isTurnEnding(type) {
+return type === EVENT.MISS || type === EVENT.FOUL;
+}
+function pointsPerScore(discipline) {
+return discipline === DISCIPLINE.FOUR_BALL ? 10 : 1;
+}
+function boardUnits(points, discipline) {
+return Math.round((points ?? 0) / pointsPerScore(discipline));
+}
+function scoreOfTarget(score, target, discipline) {
+return `${boardUnits(score, discipline)} / ${boardUnits(target, discipline)}`;
+}
+function isDoubles(rule) {
+return rule?.format === FORMAT.DOUBLE;
+}
+function bankPointsOf(game) {
+if (game?.discipline !== DISCIPLINE.THREE_CUSHION) return null;
+return game?.rule?.bankShotPoints ?? 1;
+}
+const TARGET_LIMITS = {
+[DISCIPLINE.THREE_CUSHION]: { min: 5, max: 99, step: 1, digits: 2, default: 20 },
+[DISCIPLINE.FOUR_BALL]: { min: 10, max: 9900, step: 10, digits: 3, default: 200 },
+[DISCIPLINE.STRAIGHT]: { min: 10, max: 990, step: 10, digits: 3, default: 200 },
+[DISCIPLINE.BALKLINE]: { min: 10, max: 990, step: 10, digits: 3, default: 200 },
+[DISCIPLINE.ONE_CUSHION]: { min: 5, max: 99, step: 1, digits: 2, default: 20 },
+};
+function targetLimits(discipline) {
+return TARGET_LIMITS[discipline] ?? TARGET_LIMITS[DISCIPLINE.THREE_CUSHION];
+}
+const AVERAGE_UNIT = {
+POINT: 'point',
+COUNT: 'count',
+};
+function averageUnit(discipline) {
+return discipline === DISCIPLINE.FOUR_BALL ? AVERAGE_UNIT.COUNT : AVERAGE_UNIT.POINT;
+}
+function usesTurnTimer(discipline) {
+return discipline !== DISCIPLINE.FOUR_BALL;
+}
+function allowsTableSizeChoice(discipline) {
+return discipline !== DISCIPLINE.FOUR_BALL;
+}
+function resolveTableSize(discipline, requested) {
+return allowsTableSizeChoice(discipline) ? requested : TABLE_SIZE.MEDIUM;
+}
+function resolveLiveEvents(events = []) {
+const live = [];
+for (const ev of events) {
+if (ev.type === EVENT.UNDO) live.pop();
+else live.push(ev);
+}
+return live;
+}
+function computeResult(game) {
+const rule = { ...DEFAULT_RULE, ...(game.rule || {}) };
+const isDouble = rule.format === FORMAT.DOUBLE;
+const isFourBall = game.discipline === DISCIPLINE.FOUR_BALL;
+const players = (game.players || []).map((p) => ({
+slot: p.slot,
+teamId: isDouble ? p.teamId : p.slot,
+memberId: p.memberId ?? null,
+name: p.nameSnapshot ?? p.name ?? '',
+target: p.target ?? 0,
+score: 0,
+innings: 0,
+highrun: 0,
+runInInning: 0,
+fouls: 0,
+finished: false,
+finishInning: null,
+inningScores: [],
+targetReached: false,
+targetInning: null,
+finishShots: [],
+finishIndex: null,
+shootoutPlace: 0,
+scoringInnings: null,
+cushionDone: 0,
+bankDone: 0,
+bankShots: [],
+}));
+const bySlot = new Map(players.map((p) => [p.slot, p]));
+const finishOrder = [];
+let inning = 1;
+let currentSlot = players.length ? players[0].slot : null;
+let finished = false;
+let endReason = null;
+const unitScore = (p) =>
+isDouble
+? players.filter((q) => q.teamId === p.teamId).reduce((s, q) => s + q.score, 0)
+: p.score;
+const unitTarget = (p) =>
+isDouble
+? players.filter((q) => q.teamId === p.teamId).reduce((s, q) => s + q.target, 0)
+: p.target;
+const endTurn = (p) => {
+p.innings += 1;
+p.inningScores.push(p.runInInning);
+if (p.runInInning > p.highrun) p.highrun = p.runInInning;
+p.runInInning = 0;
+freezeScoringInnings();
+};
+const freezeScoringInnings = () => {
+for (const q of players) {
+if (q.scoringInnings == null && q.targetReached) q.scoringInnings = q.innings;
+}
+};
+const takeFromPastInnings = (p, amount) => {
+let rest = amount;
+for (let i = p.inningScores.length - 1; i >= 0 && rest > 0; i--) {
+const cut = Math.min(rest, Math.max(0, p.inningScores[i]));
+p.inningScores[i] -= cut;
+rest -= cut;
+}
+p.highrun = Math.max(0, ...p.inningScores);
+};
+const advanceTurn = () => {
+const n = players.length;
+if (n === 0) return false;
+const curIdx = players.findIndex((q) => q.slot === currentSlot);
+for (let step = 1; step <= n; step++) {
+const nextIdx = (curIdx + step) % n;
+if (!players[nextIdx].finished) {
+if (nextIdx <= curIdx) inning += 1;
+currentSlot = players[nextIdx].slot;
+return true;
+}
+}
+return false;
+};
+const unitsOf = () => {
+if (!isDouble) {
+return players.map((p) => ({ key: p.slot, innings: p.innings, finished: p.finished }));
+}
+const byTeam = new Map();
+for (const p of players) {
+if (!byTeam.has(p.teamId)) byTeam.set(p.teamId, { key: p.teamId, innings: 0, finished: false });
+const u = byTeam.get(p.teamId);
+u.innings += p.innings;
+u.finished = u.finished || p.finished;
+}
+return [...byTeam.values()];
+};
+const endCheck = () => {
+const units = unitsOf();
+const active = units.filter((u) => !u.finished);
+const finishers = units.filter((u) => u.finished);
+if (finishers.length > 0 && active.length <= 1) {
+if (rule.equalizingInning) {
+const need = Math.max(...finishers.map((u) => u.innings));
+const waiting = rule.equalizingEndVersion === 2 ? active : units;
+if (!waiting.every((u) => u.innings >= need)) return null;
+}
+return END_REASON.TARGET;
+}
+if (active.length === 0) return END_REASON.ALL_FINISHED;
+if (rule.inningLimit && active.every((u) => u.innings >= rule.inningLimit)) {
+return END_REASON.INNING_LIMIT;
+}
+return null;
+};
+const finishUnit = (p) => {
+const mates = isDouble ? players.filter((q) => q.teamId === p.teamId) : [p];
+for (const m of mates) {
+if (m.finished) continue;
+m.finished = true;
+m.finishInning = inning;
+if (m.slot === p.slot) endTurn(m);
+m.finishIndex = finishOrder.length;
+finishOrder.push(m.slot);
+}
+};
+const unitDone = (p, field) =>
+isDouble
+? players.filter((q) => q.teamId === p.teamId).reduce((s, q) => s + q[field], 0)
+: p[field];
+const finishSatisfied = (p) =>
+!hasFinishRule(rule) ||
+(unitDone(p, 'cushionDone') >= (rule.finishCushion ?? 0) &&
+unitDone(p, 'bankDone') >= (rule.finishBank ?? 0));
+let shootout = null;
+const inShootout = (p) => !!shootout && shootout.teams.includes(p.teamId);
+const beginShootout = () => {
+if (shootout) return false;
+if ((rule.onDraw ?? ON_DRAW.DRAW) !== ON_DRAW.SHOOTOUT) return false;
+const teams = rankUnits(players, rule).filter((u) => u.rank === 1).map((u) => u.teamId);
+if (teams.length < 2) return false;
+const order = players
+.filter((p) => teams.includes(p.teamId))
+.map((p) => p.slot)
+.sort((a, b) => a - b);
+shootout = {
+teams, order, round: 1, played: 0,
+byTeam: new Map(teams.map((t) => [t, [0]])),
+};
+currentSlot = order[0];
+return true;
+};
+const shootoutTurnEnd = (p) => {
+p.runInInning = 0;
+shootout.played += 1;
+if (shootout.played < shootout.order.length) {
+const i = shootout.order.indexOf(currentSlot);
+currentSlot = shootout.order[(i + 1) % shootout.order.length];
+return;
+}
+const r = shootout.round - 1;
+const rows = shootout.teams.map((t) => ({ t, v: shootout.byTeam.get(t)[r] ?? 0 }));
+const best = Math.max(...rows.map((x) => x.v));
+if (rows.filter((x) => x.v === best).length === 1) {
+[...rows].sort((a, b) => b.v - a.v).forEach((row, i) => {
+for (const q of players) if (q.teamId === row.t) q.shootoutPlace = i + 1;
+});
+finished = true;
+endReason = END_REASON.SHOOTOUT;
+return;
+}
+shootout.round += 1;
+shootout.played = 0;
+for (const t of shootout.teams) shootout.byTeam.get(t).push(0);
+currentSlot = shootout.order[0];
+};
+const endAllFinished = () => {
+if (beginShootout()) return;
+finished = true;
+endReason = END_REASON.ALL_FINISHED;
+};
+const settleIfDone = (p) => {
+if (!p.targetReached || !finishSatisfied(p)) return false;
+finishUnit(p);
+const reason = endCheck();
+if (reason && beginShootout()) return true;
+if (reason) { finished = true; endReason = reason; }
+else if (!advanceTurn()) endAllFinished();
+return true;
+};
+const scoreLocked = (p) => p.targetReached && hasFinishRule(rule);
+const markFinishShot = (p, type) => {
+p.finishShots.push({ type, inning: p.innings + 1 });
+};
+const checkTarget = (p) => {
+const goal = unitTarget(p);
+if (goal > 0 && unitScore(p) >= goal) {
+const mates = isDouble ? players.filter((q) => q.teamId === p.teamId) : [p];
+for (const m of mates) {
+m.targetReached = true;
+if (m.targetInning == null) m.targetInning = m.innings + 1;
+}
+}
+return settleIfDone(p);
+};
+for (const ev of resolveLiveEvents(game.events)) {
+if (finished) break;
+const p = bySlot.get(ev.slot ?? currentSlot);
+if (!p) continue;
+switch (ev.type) {
+case EVENT.SCORE: {
+if (shootout && !inShootout(p)) break;
+if (inShootout(p)) {
+const sv = ev.value ?? 1;
+const arr = shootout.byTeam.get(p.teamId);
+arr[shootout.round - 1] += sv;
+p.runInInning += sv;
+break;
+}
+if (p.finished) break;
+if (scoreLocked(p)) break;
+const v = ev.value ?? 1;
+p.score += v;
+p.runInInning += v;
+checkTarget(p);
+break;
+}
+case EVENT.BANK: {
+if (shootout && !inShootout(p)) break;
+if (inShootout(p)) {
+if (isFourBall) break;
+const bv = ev.value ?? rule.bankShotPoints ?? 1;
+shootout.byTeam.get(p.teamId)[shootout.round - 1] += bv;
+p.runInInning += bv;
+break;
+}
+if (p.finished) break;
+if (isFourBall) {
+if (!hasFinishRule(rule) || !p.targetReached) break;
+p.bankDone += 1;
+markFinishShot(p, 'bank');
+settleIfDone(p);
+} else {
+const v = ev.value ?? rule.bankShotPoints ?? 1;
+p.score += v;
+p.runInInning += v;
+p.bankShots.push({ inning: p.innings + 1, value: v });
+checkTarget(p);
+}
+break;
+}
+case EVENT.CUSHION: {
+if (shootout) break;
+if (p.finished || !hasFinishRule(rule) || !p.targetReached) break;
+p.cushionDone += 1;
+markFinishShot(p, 'cushion');
+settleIfDone(p);
+break;
+}
+case EVENT.ADJUST: {
+if (shootout) break;
+if (scoreLocked(p)) break;
+const d = ev.value ?? -1;
+const beforeScore = p.score;
+const over = d < 0 ? Math.min(-d, beforeScore) - p.runInInning : 0;
+p.score = Math.max(0, p.score + d);
+p.runInInning = Math.max(0, p.runInInning + d);
+if (over > 0 && rule.adjustVersion === 2) takeFromPastInnings(p, over);
+if (d < 0) {
+const cur = p.innings + 1;
+let banked = p.bankShots
+.filter((s) => s.inning === cur)
+.reduce((sum, s) => sum + Math.max(0, s.value ?? 1), 0);
+while (banked > p.runInInning && p.bankShots[p.bankShots.length - 1]?.inning === cur) {
+banked -= Math.max(0, p.bankShots.pop().value ?? 1);
+}
+}
+break;
+}
+case EVENT.FOUL:
+case EVENT.MISS: {
+if (ev.type === EVENT.FOUL) p.fouls += 1;
+if (inShootout(p)) { shootoutTurnEnd(p); break; }
+if (shootout) break;
+if (p.finished) break;
+endTurn(p);
+const reason = endCheck();
+if (reason && beginShootout()) break;
+if (reason) { finished = true; endReason = reason; }
+else if (!advanceTurn()) endAllFinished();
+break;
+}
+case EVENT.TIMEOUT:
+break;
+case EVENT.STOP: {
+const byTime = ev.value === STOP_BY.TIME || ev.value === STOP_BY.TIME_ROUND;
+if (ev.value === STOP_BY.TIME_ROUND) {
+if (!shootout && inning > 1) inning -= 1;
+} else if (!shootout && !p.finished) endTurn(p);
+if (byTime && rule.timeDrawVersion === 2 && beginShootout()) break;
+finished = true;
+endReason = byTime ? END_REASON.TIME_LIMIT : END_REASON.STOPPED;
+break;
+}
+default:
+break;
+}
+}
+for (const p of players) {
+const live = shootout ? p.highrun : Math.max(p.highrun, p.runInInning);
+p.liveHighrun = live;
+const counting = p.targetReached && p.scoringInnings == null && p.slot === currentSlot;
+const doneScore = shootout || counting ? p.score : Math.max(0, p.score - p.runInInning);
+const doneInnings = (p.scoringInnings ?? p.innings) + (counting ? 1 : 0);
+p.liveAverage = doneInnings > 0 ? doneScore / doneInnings : 0;
+p.scoringInnings = p.scoringInnings ?? p.innings;
+p.average = p.scoringInnings > 0 ? p.score / p.scoringInnings : 0;
+if (finished) p.liveAverage = p.average;
+const scored = p.inningScores.slice(0, p.scoringInnings);
+p.blankInnings = scored.filter((n) => n <= 0).length;
+p.maxDrought = longestBlankRun(scored);
+const banks = bankMarksOf(p.inningScores, p.bankShots);
+p.bankByInning = banks.counts;
+p.bankCount = banks.count;
+p.unitTarget = unitTarget(p);
+p.unitScore = unitScore(p);
+p.remaining = Math.max(0, p.unitTarget - p.unitScore);
+p.awaitingFinish = p.targetReached && !p.finished && hasFinishRule(rule);
+p.unitCushionDone = unitDone(p, 'cushionDone');
+p.unitBankDone = unitDone(p, 'bankDone');
+p.cushionLeft = Math.max(0, (rule.finishCushion ?? 0) - p.unitCushionDone);
+p.bankLeft = Math.max(0, (rule.finishBank ?? 0) - p.unitBankDone);
+}
+const ranked = rankUnits(players, rule);
+let displayInning = inning;
+if (isDouble) {
+const units = unitsOf();
+if (finished || shootout) {
+displayInning = Math.max(0, ...units.map((u) => u.innings)) || inning;
+} else {
+const team = bySlot.get(currentSlot)?.teamId;
+displayInning = (units.find((u) => u.key === team)?.innings ?? 0) + 1;
+}
+}
+return {
+discipline: game.discipline,
+tableSize: game.tableSize,
+inning,
+displayInning,
+currentSlot,
+finished,
+endReason,
+players,
+finishOrder,
+shootout: shootout ? {
+round: shootout.round,
+teams: shootout.teams,
+scores: Object.fromEntries(
+shootout.teams.map((t) => [t, shootout.byTeam.get(t)[shootout.round - 1] ?? 0])
+),
+} : null,
+ranks: ranked,
+isDraw: ranked.filter((u) => u.rank === 1).length > 1,
+rule,
+};
+}
+const FINISH_LAST = Number.MAX_SAFE_INTEGER;
+function compareUnits(a, b, byOrder = true) {
+if (a.finished !== b.finished) return a.finished ? -1 : 1;
+if (a.shootoutPlace && b.shootoutPlace && a.shootoutPlace !== b.shootoutPlace) {
+return a.shootoutPlace - b.shootoutPlace;
+}
+if (a.finished && b.finished) {
+return byOrder
+? a.finishIndex - b.finishIndex
+: a.innings - b.innings;
+}
+const ra = a.target > 0 ? a.score / a.target : 0;
+const rb = b.target > 0 ? b.score / b.target : 0;
+if (ra !== rb) return rb - ra;
+return a.innings - b.innings;
+}
+function rankUnits(players, rule = DEFAULT_RULE) {
+const isDouble = rule.format === FORMAT.DOUBLE;
+let units;
+if (isDouble) {
+const byTeam = new Map();
+for (const p of players) {
+if (!byTeam.has(p.teamId)) {
+byTeam.set(p.teamId, {
+teamId: p.teamId, slots: [], target: 0,
+score: 0, innings: 0, highrun: 0, finished: false,
+finishIndex: FINISH_LAST,
+shootoutPlace: 0,
+});
+}
+const t = byTeam.get(p.teamId);
+t.slots.push(p.slot);
+t.target += p.target;
+t.score += p.score;
+t.innings += p.innings;
+t.highrun = Math.max(t.highrun, p.highrun);
+t.finished = t.finished || p.finished;
+t.finishIndex = Math.min(t.finishIndex, p.finishIndex ?? FINISH_LAST);
+t.shootoutPlace = p.shootoutPlace || t.shootoutPlace;
+}
+units = [...byTeam.values()];
+} else {
+units = players.map((p) => ({
+teamId: p.teamId, slots: [p.slot], target: p.target,
+score: p.score, innings: p.innings, highrun: p.highrun, finished: p.finished,
+finishIndex: p.finishIndex ?? FINISH_LAST,
+shootoutPlace: p.shootoutPlace ?? 0,
+}));
+}
+const byOrder = !rule.equalizingInning;
+const cmp = (a, b) => compareUnits(a, b, byOrder);
+const sorted = [...units].sort(cmp);
+let rank = 0;
+let prev = null;
+sorted.forEach((u, i) => {
+if (prev === null || cmp(prev, u) !== 0) rank = i + 1;
+u.rank = rank;
+prev = u;
+});
+return sorted;
+}
+function longestBlankRun(inningScores = []) {
+let best = 0;
+let run = 0;
+for (const n of inningScores) {
+if (n <= 0) { run += 1; if (run > best) best = run; }
+else run = 0;
+}
+return best;
+}
+function bankMarksOf(inningScores = [], bankShots = []) {
+const byInning = inningScores.map(() => []);
+for (const s of bankShots) {
+const i = (s?.inning ?? 0) - 1;
+if (i >= 0 && i < byInning.length) byInning[i].push(s.value ?? 1);
+}
+let count = 0;
+const counts = byInning.map((values, i) => {
+let room = Math.max(0, inningScores[i] ?? 0);
+let n = 0;
+for (const v of values) {
+if (!(v > 0)) continue;
+if (v > room) break;
+room -= v;
+n += 1;
+}
+count += n;
+return n;
+});
+return { counts, count };
+}
+function appendEvent(events = [], { type, slot, value, at }) {
+const seq = events.length ? events[events.length - 1].seq + 1 : 1;
+return [...events, {
+seq,
+type,
+slot: slot ?? null,
+value: value ?? null,
+at: at ?? Date.now(),
+}];
+}
+const IDLE_GAP_MS = 20 * 60 * 1000;
+function playedMs(events = [], { idleGapMs = IDLE_GAP_MS, startedAt = null, pauses = null } = {}) {
+const times = events
+.map((e) => e?.at)
+.filter((at) => Number.isFinite(at));
+if (Number.isFinite(startedAt)) times.push(startedAt);
+times.sort((a, b) => a - b);
+const spans = pauseSpans(pauses);
+let total = 0;
+for (let i = 1; i < times.length; i += 1) {
+const gap = times[i] - times[i - 1] - pausedWithin(times[i - 1], times[i], spans);
+if (gap > 0 && gap <= idleGapMs) total += gap;
+}
+return total;
+}
+function pauseSpans(pauses) {
+if (!Array.isArray(pauses)) return [];
+const spans = pauses
+.filter((p) => Number.isFinite(p?.at))
+.map((p) => ({ from: p.at, to: Number.isFinite(p.until) ? Math.max(p.until, p.at) : Infinity }))
+.sort((a, b) => a.from - b.from);
+const merged = [];
+for (const s of spans) {
+const last = merged[merged.length - 1];
+if (last && s.from <= last.to) last.to = Math.max(last.to, s.to);
+else merged.push({ ...s });
+}
+return merged;
+}
+function settleClock(game, { wasFinished, isFinished, at, finishedAt = null }) {
+if (!game || !Number.isFinite(at)) return game;
+const list = Array.isArray(game.pauses) ? game.pauses : [];
+if (!wasFinished && isFinished) {
+if (isPaused(game)) return game;
+return { ...game, pauses: [...list, { at, until: null, end: true }] };
+}
+if (wasFinished && !isFinished) {
+const last = list[list.length - 1];
+if (last?.end && !Number.isFinite(last.until)) {
+const next = [...list];
+next[next.length - 1] = { ...last, until: Math.max(at, last.at) };
+return { ...game, pauses: next };
+}
+if (!isPaused(game) && Number.isFinite(finishedAt) && at > finishedAt) {
+return { ...game, pauses: [...list, { at: finishedAt, until: at, end: true }] };
+}
+}
+return game;
+}
+function pausedWithin(a, b, spans) {
+let sum = 0;
+for (const s of spans) sum += Math.max(0, Math.min(b, s.to) - Math.max(a, s.from));
+return sum;
+}
+function isPaused(game) {
+const list = game?.pauses;
+if (!Array.isArray(list) || list.length === 0) return false;
+const last = list[list.length - 1];
+return Number.isFinite(last?.at) && !Number.isFinite(last?.until);
+}
+function pauseGame(game, now = Date.now()) {
+if (!game || isPaused(game) || computeResult(game).finished) return game;
+return { ...game, pauses: [...(Array.isArray(game.pauses) ? game.pauses : []), { at: now, until: null }] };
+}
+function resumeGame(game, now = Date.now()) {
+if (!isPaused(game) || computeResult(game).finished) return game;
+const list = [...game.pauses];
+const last = list[list.length - 1];
+list[list.length - 1] = { ...last, until: Math.max(now, last.at) };
+return { ...game, pauses: list };
+}
+function livePlayedMs(events = [], now = Date.now(), {
+idleGapMs = IDLE_GAP_MS, startedAt = null, running = true, pauses = null,
+} = {}) {
+const base = playedMs(events, { idleGapMs, startedAt, pauses });
+if (!running) return base;
+const times = (events ?? []).map((e) => e?.at).filter((at) => Number.isFinite(at));
+if (Number.isFinite(startedAt)) times.push(startedAt);
+if (times.length === 0) return base;
+const spans = pauseSpans(pauses);
+const open = spans.find((s) => s.to === Infinity);
+const until = open ? Math.min(now, open.from) : now;
+const last = Math.max(...times);
+const tail = until - last - pausedWithin(last, until, spans);
+return tail > 0 && tail <= idleGapMs ? base + tail : base;
+}
+const TIME_WARN_MS = 5 * 60 * 1000;
+function timeLimitMs(rule) {
+const min = Math.floor(Number(rule?.timeLimitMin));
+return Number.isFinite(min) && min > 0 ? min * 60 * 1000 : 0;
+}
+function timeLeftMs(game, now = Date.now(), { running = true } = {}) {
+const limit = timeLimitMs(game?.rule);
+if (!limit) return null;
+return limit - livePlayedMs(game.events ?? [], now, {
+startedAt: game.startedAt ?? null, pauses: game.pauses ?? null, running, idleGapMs: idleGapFor(game.rule),
+});
+}
+function idleGapFor(rule) {
+return timeLimitMs(rule) > 0 ? Infinity : IDLE_GAP_MS;
+}
+function pauseIfIdle(game, now = Date.now()) {
+if (!game || timeLimitMs(game.rule) <= 0 || isPaused(game) || computeResult(game).finished) return game;
+const marks = [game.startedAt, ...(game.events ?? []).map((e) => e?.at), ...(game.pauses ?? []).map((p) => p?.until)]
+.filter((v) => Number.isFinite(v));
+if (marks.length === 0) return game;
+const last = Math.max(...marks);
+return now - last > IDLE_GAP_MS ? pauseGame(game, last) : game;
+}
+function timeLimitPhase(leftMs) {
+if (leftMs == null) return 0;
+if (leftMs <= 0) return 2;
+return leftMs <= TIME_WARN_MS ? 1 : 0;
+}
+function stopGame(game, now = Date.now()) {
+const base = pauseIfIdle(game, now);
+const before = computeResult(base);
+if (before.finished) return base;
+const events = appendEvent(base.events ?? [], { type: EVENT.STOP, slot: before.currentSlot, at: now });
+return settleClock({ ...base, events }, { wasFinished: false, isFinished: true, at: now });
+}
+function timeStopFor(game, type, now = Date.now()) {
+if (!isTurnEnding(type)) return null;
+if (!timeLimitMs(game?.rule)) return null;
+const before = computeResult(game);
+if (before.finished || before.shootout) return null;
+const left = timeLeftMs(game, now);
+if (left == null || left > 0) return null;
+const after = computeResult({
+...game,
+events: appendEvent(game.events ?? [], { type, slot: before.currentSlot, at: now }),
+});
+if (after.finished || after.shootout) return null;
+if (after.inning <= before.inning) return null;
+return { type: EVENT.STOP, value: STOP_BY.TIME };
+}
+function timeStopAfter(game, ev, now = Date.now()) {
+if (!ev || isTurnEnding(ev.type)) return null;
+if (ev.type === EVENT.UNDO || ev.type === EVENT.STOP || ev.type === EVENT.TIMEOUT) return null;
+if (!timeLimitMs(game?.rule)) return null;
+const before = computeResult(game);
+if (before.finished || before.shootout) return null;
+const left = timeLeftMs(game, now);
+if (left == null || left > 0) return null;
+const after = computeResult({ ...game, events: appendEvent(game.events ?? [], { ...ev, at: now }) });
+if (after.finished || after.shootout) return null;
+if (after.inning <= before.inning) return null;
+return { type: EVENT.STOP, slot: after.currentSlot, value: STOP_BY.TIME_ROUND };
+}
+function eventsWithTimeStop(game, ev, now = Date.now()) {
+const by = timeStopFor(game, ev.type, now);
+if (by) return [{ type: by.type, slot: ev.slot, value: by.value }];
+const extra = timeStopAfter(game, ev, now);
+return extra ? [ev, extra] : [ev];
+}
+const TIME_EXTEND_MIN = 10;
+const INNING_EXTEND = 5;
+function extendGame(game, now = Date.now()) {
+if (!game) return null;
+const before = computeResult(game);
+if (!before.finished) return null;
+const rule = game.rule ?? {};
+const live = resolveLiveEvents(game.events ?? []);
+const last = live[live.length - 1] ?? null;
+let next;
+if (before.endReason === END_REASON.TIME_LIMIT) {
+const min = timeLimitMs(rule) / 60000;
+if (!min || last?.type !== EVENT.STOP || (last.value !== STOP_BY.TIME && last.value !== STOP_BY.TIME_ROUND)) return null;
+let events = appendEvent(game.events ?? [], { type: EVENT.UNDO, slot: before.currentSlot, at: now });
+if (last.value === STOP_BY.TIME) events = appendEvent(events, { type: EVENT.MISS, slot: last.slot, at: now });
+const left = timeLeftMs(game, now, { running: false });
+const over = left != null && left < 0 ? Math.ceil(-left / 60000) : 0;
+next = {
+...game,
+rule: { ...rule, timeLimitMin: min + TIME_EXTEND_MIN + over, timeLimitBaseMin: rule.timeLimitBaseMin ?? min },
+events,
+};
+} else if (before.endReason === END_REASON.INNING_LIMIT) {
+const cur = Number(rule.inningLimit);
+if (!Number.isFinite(cur) || !(cur > 0)) return null;
+next = {
+...game,
+rule: { ...rule, inningLimit: cur + INNING_EXTEND, inningLimitBase: rule.inningLimitBase ?? cur },
+};
+} else {
+return null;
+}
+const after = computeResult(next);
+if (after.finished || after.shootout) return null;
+return settleClock(next, {
+wasFinished: true,
+isFinished: false,
+at: now,
+finishedAt: Number.isFinite(last?.at) ? last.at : null,
+});
+}
+function extendOffer(game, now = Date.now()) {
+if (!extendGame(game, now)) return null;
+return computeResult(game).endReason === END_REASON.TIME_LIMIT
+? { kind: 'time', amount: TIME_EXTEND_MIN }
+: { kind: 'innings', amount: INNING_EXTEND };
+}
+function newId(prefix = 'id') {
+const time = Date.now().toString(36).padStart(9, '0');
+const rand = Math.random().toString(36).slice(2, 10);
+return `${prefix}_${time}_${rand}`;
+}
+const DOUBLE_TEAMS = ['A', 'B', 'A', 'B'];
+function allowsEqualizingSetup(discipline, count, format = FORMAT.SINGLE) {
+return discipline === DISCIPLINE.THREE_CUSHION && count === 2 && format === FORMAT.SINGLE;
+}
+function assignTeams(players = [], isDouble = false) {
+return players.map((p, slot) => ({
+...p,
+slot,
+teamId: isDouble ? DOUBLE_TEAMS[slot % DOUBLE_TEAMS.length] : slot,
+}));
+}
+function fallbackName(name, slot) {
+const trimmed = (name ?? '').trim();
+return trimmed || placeholderName(slot + 1);
+}
+function createGame({
+discipline = DISCIPLINE.THREE_CUSHION,
+tableSize = TABLE_SIZE.MEDIUM,
+players = [],
+rule: ruleOverrides = {},
+sessionId = null,
+now = Date.now(),
+} = {}) {
+const limits = targetLimits(discipline);
+const rule = { ...DEFAULT_RULE, ...ruleOverrides };
+rule.equalizingEndVersion = 2;
+rule.adjustVersion = 2;
+rule.timeDrawVersion = 2;
+const isDouble = rule.format === FORMAT.DOUBLE;
+const isSolo = players.length < 2;
+if (!allowsEqualizingSetup(discipline, players.length, rule.format)) rule.equalizingInning = false;
+if (!rule.equalizingInning) rule.onDraw = ON_DRAW.DRAW;
+if (isSolo) {
+rule.equalizingInning = false;
+rule.format = FORMAT.SINGLE;
+}
+if (!usesTurnTimer(discipline)) rule.turnTimerSec = 0;
+if (rule.inningLimitBase != null) rule.inningLimit = rule.inningLimitBase;
+if (rule.timeLimitBaseMin != null) rule.timeLimitMin = rule.timeLimitBaseMin;
+delete rule.inningLimitBase;
+delete rule.timeLimitBaseMin;
+rule.inningLimit = clampInningLimit(rule.inningLimit) || null;
+rule.timeLimitMin = clampTimeLimit(rule.timeLimitMin) || null;
+if (discipline === DISCIPLINE.FOUR_BALL) {
+rule.bankShotPoints = 1;
+} else {
+rule.finishCushion = 0;
+rule.finishBank = 0;
+}
+const built = assignTeams(players.map((p, slot) => ({
+memberId: p.memberId ?? null,
+nameSnapshot: fallbackName(p.name, slot),
+target: clampTarget(p.target ?? limits.default, discipline),
+handicapSource: p.handicapSource ?? 'manual',
+})), isDouble);
+return {
+id: newId('game'),
+sessionId,
+discipline,
+tableSize: resolveTableSize(discipline, tableSize),
+rule,
+players: built,
+events: [],
+startedAt: now,
+endedAt: null,
+isSolo,
+legacy: false,
+createdAt: now,
+updatedAt: now,
+deletedAt: null,
+};
+}
+function rematch(game, { now = Date.now(), sessionId = game.sessionId } = {}) {
+return createGame({
+discipline: game.discipline,
+tableSize: game.tableSize,
+rule: game.rule,
+sessionId,
+now,
+players: game.players.map((p) => ({
+name: p.nameSnapshot,
+memberId: p.memberId,
+target: p.target,
+handicapSource: p.handicapSource,
+})),
+});
+}
+function clampTarget(value, discipline) {
+const { min, max, step } = targetLimits(discipline);
+const n = Number.isFinite(value) ? value : min;
+const snapped = Math.round(n / step) * step;
+return Math.min(max, Math.max(min, snapped));
+}
+function retargetForDiscipline(players, discipline) {
+const { default: fallback } = targetLimits(discipline);
+return players.map((p) => ({ ...p, target: fallback }));
+}
+function linkMembers(players, members = [], { redirect = null } = {}) {
+const live = members.filter((m) => !m.deletedAt && m.name);
+const byName = new Map(live.map((m) => [m.name.trim(), m.id]));
+const alive = new Set(live.map((m) => m.id));
+const liveById = new Map(live.map((m) => [m.id, m]));
+const linked = players.map((p, slot) => {
+if (p.keepGuest) return p.memberId === null ? p : { ...p, memberId: null };
+if (p.memberId && alive.has(p.memberId)) return p;
+const to = p.memberId && redirect?.get ? redirect.get(p.memberId) : null;
+if (to && liveById.has(to)) return { ...p, memberId: to, name: liveById.get(to).name };
+const name = fallbackName(p.name, slot);
+const memberId = byName.get(name) ?? null;
+return p.memberId === memberId ? p : { ...p, memberId };
+});
+const chosen = (i) => (redirect?.get?.(players[i].memberId) ?? players[i].memberId);
+const explicit = linked.map((q, i) => Boolean(q.memberId) && q.memberId === chosen(i) && !players[i].keepGuest);
+const used = new Set();
+const pass = (wantExplicit) => linked.map((q, i) => {
+if (!q.memberId || explicit[i] !== wantExplicit) return q;
+if (used.has(q.memberId)) return { ...q, memberId: null };
+used.add(q.memberId);
+return q;
+});
+const first = pass(true);
+for (let i = 0; i < first.length; i += 1) linked[i] = first[i];
+return pass(false);
+}
+function memberTarget(member, discipline) {
+if (!member) return null;
+const value = discipline === DISCIPLINE.FOUR_BALL ? member.handicap4b : member.handicap3c;
+return value ?? null;
+}
+function applyMemberTargets(players, members = [], discipline) {
+const byId = new Map(members.map((m) => [m.id, m]));
+const fallback = targetLimits(discipline).default;
+return players.map((p) => {
+if (!p.memberId) return p;
+const target = memberTarget(byId.get(p.memberId), discipline);
+return { ...p, target: target ?? p.target ?? fallback };
+});
+}
+function movePlayer(players = [], index, delta) {
+const to = index + delta;
+if (index < 0 || index >= players.length || to < 0 || to >= players.length) return players;
+const next = [...players];
+[next[index], next[to]] = [next[to], next[index]];
+return next.map((p, i) => ({ ...p, slot: i }));
+}
+function canReorder(game) {
+return (game?.events?.length ?? 0) === 0;
+}
+function reorderPlayers(game, index, delta) {
+if (!canReorder(game)) return game;
+const moved = movePlayer(game.players ?? [], index, delta);
+if (moved === game.players) return game;
+const players = assignTeams(moved, game.rule?.format === FORMAT.DOUBLE);
+return { ...game, players, updatedAt: Date.now() };
+}
+function swapCueBall(game) {
+if (!canReorder(game)) return game;
+const now = (game.rule?.firstPlayerBall ?? 'yellow') === 'white' ? 'yellow' : 'white';
+return { ...game, rule: { ...game.rule, firstPlayerBall: now }, updatedAt: Date.now() };
+}
+function findDuplicateName(players) {
+const seen = new Set();
+for (let i = 0; i < players.length; i++) {
+const name = fallbackName(players[i].name, i);
+if (seen.has(name)) return name;
+seen.add(name);
+}
+return null;
+}
+const PLAYER_COLORS = [
+{ key: 'amber', base: '#E5A93A', deep: '#9A6C08', ink: '#1F1503', dim: 'rgba(229,169,58,0.14)' },
+{ key: 'ivory', base: '#F7F7F5', deep: '#8A7443', ink: '#1A1410', dim: 'rgba(247,247,245,0.14)' },
+{ key: 'vermilion', base: '#D9503F', deep: '#A32E1D', ink: '#FFF3F1', dim: 'rgba(217,80,63,0.16)' },
+{ key: 'chalk', base: '#5C8FAE', deep: '#2F6382', ink: '#F2F8FB', dim: 'rgba(92,143,174,0.16)' },
+{ key: 'violet', base: '#B08BE0', deep: '#6B4A9E', ink: '#1A1030', dim: 'rgba(176,139,224,0.16)' },
+];
+const DARK = {
+ground: '#0D1A14',
+surface: '#1A2A22',
+surfaceAlt: '#26382F',
+line: '#42574C',
+lineSoft: '#2F4238',
+ink: '#EDF2EF',
+inkMid: '#BCC7C1',
+inkDim: '#96A49D',
+cloth: '#3FBB85',
+clothDeep: '#1E6B4A',
+clothWash: 'rgba(63,187,133,0.14)',
+ok: '#3FBB85',
+warn: '#E5A93A',
+crit: '#E4614F',
+onCloth: '#06120C',
+onClothDeep: '#EDF2EF',
+snack: '#EDF2EF',
+onSnack: '#0D1A14',
+snackAction: '#0F6B45',
+off: '#1F3128',
+offInk: '#7F8E86',
+ballRing: 'rgba(0,0,0,0.45)',
+};
+const LIGHT = {
+ground: '#E9EFEB',
+surface: '#FFFFFF',
+surfaceAlt: '#E4EBE6',
+line: '#B9C6BE',
+lineSoft: '#D5DED8',
+ink: '#111815',
+inkMid: '#48554E',
+inkDim: '#5E6C64',
+cloth: '#0F6B45',
+clothDeep: '#0A4E33',
+clothWash: 'rgba(15,107,69,0.10)',
+ok: '#0F6B45',
+warn: '#7A5206',
+crit: '#A8321F',
+onCloth: '#FFFFFF',
+onClothDeep: '#FFFFFF',
+snack: '#1A2A22',
+onSnack: '#EDF2EF',
+snackAction: '#3FBB85',
+off: '#F3F6F4',
+offInk: '#748178',
+ballRing: 'rgba(0,0,0,0.45)',
+};
+function getTheme(darkMode = true) {
+const base = darkMode ? DARK : LIGHT;
+return { ...base, dark: darkMode, players: PLAYER_COLORS };
+}
+function getAppTheme() {
+return getTheme(false);
+}
+function getGameTheme() {
+return { ...DARK, dark: true, players: PLAYER_COLORS };
+}
+function playerColor(slot, swapCue = false, doubles = false) {
+if (doubles) {
+const team = slot % 2;
+return PLAYER_COLORS[swapCue ? 1 - team : team];
+}
+const i = swapCue && slot < 2 ? 1 - slot : slot;
+return PLAYER_COLORS[i % PLAYER_COLORS.length];
+}
+const CUE_BALL = { YELLOW: 'yellow', WHITE: 'white' };
+const swapCueFor = (rule) => (rule?.firstPlayerBall ?? CUE_BALL.YELLOW) === CUE_BALL.WHITE;
+const TURN_RED = '#E8352B';
+const TURN_BLACK = '#050505';
+const WHITE_BALL = PLAYER_COLORS[1];
+const WAITING_COLOR_MIX = 0.45;
+const SOFT_INK_ALPHA = 0.8;
+const CHIP_SHADE = 0.18;
+const SUJI_WASH = 0.1;
+function litPanelColors(color, { active, panelCount }) {
+const many = panelCount >= 3;
+const waiting = many && !active;
+const bg = waiting ? blend(WHITE_BALL.base, color.base, WAITING_COLOR_MIX) : color.base;
+const ink = waiting ? WHITE_BALL.ink : color.ink;
+return {
+bg,
+ink,
+inkSoft: withAlpha(ink, SOFT_INK_ALPHA),
+edge: active ? TURN_RED : bg,
+edgeInner: many ? TURN_BLACK : null,
+};
+}
+function relativeLuminance(hex) {
+const channel = (v) => {
+const c = v / 255;
+return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+};
+const [r, g, bl] = rgbOf(hex).map(channel);
+return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+}
+function contrastRatio(a, b) {
+const [hi, lo] = [relativeLuminance(a), relativeLuminance(b)].sort((x, y) => y - x);
+return (hi + 0.05) / (lo + 0.05);
+}
+function rgbOf(hex) {
+const h = hex.replace('#', '');
+const full = h.length === 3 ? h.split('').map((c) => c + c).join('') : h;
+const n = parseInt(full, 16);
+return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+function withAlpha(hex, alpha) {
+const [r, g, b] = rgbOf(hex);
+return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+function blend(bottom, top, ratio) {
+const a = rgbOf(bottom);
+const b = rgbOf(top);
+const mix = (i) => Math.round(a[i] + (b[i] - a[i]) * ratio);
+return `#${[mix(0), mix(1), mix(2)]
+.map((v) => v.toString(16).padStart(2, '0'))
+.join('')}`;
+}
+const MAX_PLAYERS = 5;
+const RESUME_MS = 3 * 60 * 60 * 1000;
+const D3 = DISCIPLINE.THREE_CUSHION;
+const D4 = DISCIPLINE.FOUR_BALL;
+const TARGET_CHIPS = {
+[D3]: [10, 12, 15, 17, 20, 22, 25, 27, 30, 35, 40, 50],
+[D4]: [30, 50, 80, 100, 120, 150, 200, 250, 300, 400, 500, 1000],
+};
+function defaultSettings() {
+const fill = (v) => Array.from({ length: MAX_PLAYERS }, () => v);
+return {
+d: D3, n: 2, names: fill(''),
+t: { [D3]: fill(targetLimits(D3).default), [D4]: fill(targetLimits(D4).default) },
+bank: 1, equal: false, first: 'yellow', cushion: 0, finishBank: 0,
+};
+}
+const pick = (v, list, fallback) => (list.includes(v) ? v : fallback);
+function cleanSettings(raw, { fourBall = true, bankTwo = true, nameMax = 12 } = {}) {
+const base = defaultSettings();
+const s = raw && typeof raw === 'object' ? raw : {};
+const list = (from, key, fix) => base[key].map((v, i) => fix(Array.isArray(from) ? from[i] : undefined, v));
+const targets = (d) => base.t[d].map((v, i) => {
+const got = Number(s.t?.[d]?.[i]);
+return Number.isFinite(got) && got > 0 ? clampTarget(got, d) : v;
+});
+return {
+d: fourBall ? pick(s.d, [D3, D4], base.d) : D3,
+n: Number.isInteger(s.n) && s.n >= 1 && s.n <= MAX_PLAYERS ? s.n : base.n,
+names: list(s.names, 'names', (v) => (typeof v === 'string' ? v.trim().slice(0, nameMax) : '')),
+t: { [D3]: targets(D3), [D4]: targets(D4) },
+bank: bankTwo ? pick(s.bank, [1, 2], 1) : 1,
+equal: s.equal === true,
+first: pick(s.first, ['yellow', 'white'], 'yellow'),
+cushion: pick(s.cushion, [0, 1, 2, 3], 0),
+finishBank: pick(s.finishBank, [0, 1, 2], 0),
+};
+}
+function readQuery(search = '') {
+const q = new URLSearchParams(search);
+const g = (q.get('g') ?? '').toLowerCase();
+const n = Number(q.get('n'));
+return {
+d: g === '4b' || g === '4' ? D4 : g === '3c' || g === '3' ? D3 : null,
+n: Number.isInteger(n) && n >= 1 && n <= MAX_PLAYERS ? n : null,
+};
+}
+const canEqualize = (s) => allowsEqualizingSetup(s.d, s.n, FORMAT.SINGLE);
+function makeGame(s, { now = Date.now(), nameOf } = {}) {
+return createGame({
+discipline: s.d,
+now,
+players: Array.from({ length: s.n }, (_, i) => ({ name: s.names[i] || nameOf(i + 1), target: s.t[s.d][i] })),
+rule: {
+bankShotPoints: s.d === D3 ? s.bank : 1,
+equalizingInning: s.equal && canEqualize(s),
+firstPlayerBall: s.first,
+finishCushion: s.d === D4 ? s.cushion : 0,
+finishBank: s.d === D4 ? s.finishBank : 0,
+},
+});
+}
+const isFresh = (game) => resolveLiveEvents(game.events).length === 0;
+function press(game, type, { slot, steps = 1 } = {}, now = Date.now()) {
+const fresh = isFresh(game);
+if (type === EVENT.UNDO && fresh) return game;
+const prev = fresh ? { ...game, events: [], pauses: undefined, startedAt: now, createdAt: now } : game;
+const before = computeResult(prev);
+if (before.finished && type !== EVENT.UNDO) return game;
+const target = slot ?? before.currentSlot;
+const who = before.players.find((p) => p.slot === target);
+const fourBall = prev.discipline === D4;
+if ([EVENT.SCORE, EVENT.BANK, EVENT.ADJUST, EVENT.CUSHION].includes(type)) {
+if (who?.finished && !before.shootout) return game;
+if (type === EVENT.CUSHION && who?.awaitingFinish && !(who.cushionLeft > 0)) return game;
+if (type === EVENT.BANK && fourBall && who?.awaitingFinish && !(who.bankLeft > 0)) return game;
+}
+const unit = pointsPerScore(prev.discipline);
+const value = type === EVENT.SCORE ? unit
+: type === EVENT.ADJUST ? steps * unit
+: type === EVENT.BANK ? prev.rule.bankShotPoints ?? 1 : undefined;
+let events = prev.events;
+for (const ev of eventsWithTimeStop(prev, { type, slot: target, value }, now)) events = appendEvent(events, { ...ev, at: now });
+const live = before.finished ? resolveLiveEvents(prev.events) : [];
+return settleClock({ ...prev, events, updatedAt: now }, {
+wasFinished: before.finished,
+isFinished: computeResult({ ...prev, events }).finished,
+at: now,
+finishedAt: live.length ? live[live.length - 1].at : null,
+});
+}
+const fixed = (value, digits) => (Math.round(value * 10 ** digits) / 10 ** digits).toFixed(digits);
+const isCount = (d) => averageUnit(d) === AVERAGE_UNIT.COUNT;
+function averageText(value, d, { decimal = '.', count = (v) => v } = {}) {
+const text = isCount(d) ? fixed((value ?? 0) / pointsPerScore(d), 2) : fixed(value ?? 0, 3);
+const out = decimal === '.' ? text : text.replace('.', decimal);
+return isCount(d) ? count(out) : out;
+}
+const highrunText = (points, d, { count = (v) => v } = {}) => (isCount(d)
+? count(String(Math.round((points ?? 0) / pointsPerScore(d)))) : String(points ?? 0));
+const cellNumber = (points, d) => (isCount(d) ? Math.round((points ?? 0) / pointsPerScore(d)) : points ?? 0);
+const lastAt = (game) => Math.max(game.startedAt ?? 0, ...game.events.map((e) => e.at ?? 0));
+function readGame(game) {
+try {
+if (!game || !Array.isArray(game.events) || !Array.isArray(game.players) || game.players.length < 1 || game.players.length > MAX_PLAYERS) return null;
+if (![D3, D4].includes(game.discipline) || typeof game.rule !== 'object') return null;
+const r = computeResult(game);
+return r.players.every((p) => Number.isFinite(p.score) && p.target > 0) ? game : null;
+} catch {
+return null;
+}
+}
+function openPlan(game, now = Date.now()) {
+if (!game || isFresh(game)) return 'fresh';
+const recent = now - lastAt(game) < RESUME_MS;
+if (computeResult(game).finished) return recent ? 'result' : 'fresh';
+return recent ? 'resume' : 'ask';
+}
+const LETTER = { [EVENT.SCORE]: 's', [EVENT.MISS]: 'm', [EVENT.UNDO]: 'u', [EVENT.ADJUST]: 'a', [EVENT.BANK]: 'b', [EVENT.CUSHION]: 'c', [EVENT.STOP]: 'x' };
+const TYPE = Object.fromEntries(Object.entries(LETTER).map(([type, letter]) => [letter, type]));
+function packState(settings, game) {
+const events = game && !isFresh(game) ? game.events.map((e) => [LETTER[e.type], e.slot, e.value ?? 0, e.at - game.startedAt]) : [];
+const json = JSON.stringify({ v: 1, s: settings, at: game?.startedAt ?? 0, e: events });
+const bytes = new TextEncoder().encode(json);
+let bin = '';
+for (const b of bytes) bin += String.fromCharCode(b);
+return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function unpackState(text, { nameOf, ...here } = {}) {
+try {
+const bin = atob(String(text).replace(/-/g, '+').replace(/_/g, '/'));
+const data = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))));
+if (data?.v !== 1 || !Array.isArray(data.e) || data.e.length > 3000) return null;
+const settings = cleanSettings(data.s, here);
+const startedAt = Number(data.at) || Date.now();
+const events = data.e.map(([k, slot, value, dt], i) => ({
+seq: i + 1, type: TYPE[k], slot: Number(slot), value: value ? Number(value) : null, at: startedAt + Number(dt),
+}));
+if (events.some((e) => !e.type || !(e.slot >= 0 && e.slot < settings.n) || !Number.isFinite(e.at))) return null;
+const game = readGame({ ...makeGame(settings, { now: startedAt, nameOf }), events });
+return game ? { settings, game } : null;
+} catch {
+return null;
+}
+}
+const GAP = 8;
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+const round = Math.round;
+const DIGIT = 0.62;
+const emWidth = (text) => [...String(text)].reduce((sum, c) => sum + (c === ' ' ? 0.3 : c.codePointAt(0) > 0x2E7F ? 1 : 0.62), 0);
+const KOREAN = {
+remaining: 4.4, remainingBrief: 2.2, run: 4.6, runBrief: 2.4, goal: 2, average: 1.86, highrun: 1.24, inningUnit: 2, inning: 2, clock: 4.3,
+tip: 12, tipBrief: 7.1, pass: 0, act: 0, rules: 0, kind: 0,
+};
+const wordEm = (text) => 1.07 * [...String(text)].reduce((sum, c) => sum + (c.codePointAt(0) > 0x2E7F ? 1
+: /[iljı.,:'’“”„‘· ]/.test(c) ? 0.3 : /[tfr]/.test(c) ? 0.4 : /[mwMW]/.test(c) ? 0.9 : c !== c.toLowerCase() ? 0.7 : 0.6), 0);
+const bareWord = (text) => String(text ?? '').replace(/\{\{\w+\|[^|}]*\|([^}]*)\}\}/g, '$1').replace(/\{\{[^}]*\}\}/g, '');
+function wordsOf(t) {
+const em = (key) => wordEm(t(key).trim());
+const wide = (...keys) => Math.max(...keys.map(em));
+return {
+remaining: em('remaining') + 0.35, remainingBrief: em('remainingBrief') + 0.35, run: em('run') + 0.35, runBrief: em('runBrief') + 0.35,
+goal: em('target'), average: em('average'), highrun: em('highrun'), inningUnit: em('inningUnit'), inning: em('inning'), clock: em('clock'),
+tip: wide('tipScore', 'tipPass') + 1.7, tipBrief: wide('tipScoreBrief', 'tipPassBrief') + 1.7,
+pass: em('passTurn'), act: wide('undo', 'end'), rules: em('rules'), kind: em('threeCushion'),
+};
+}
+function layoutFor(width, height, count, { digits = 2, extras = false, fourBall = false, fresh = false, finish = false, words: em = KOREAN } = {}) {
+const w = Math.max(240, width);
+const h = Math.max(180, height);
+const pad = w < 340 || h < 260 ? 6 : 8;
+const W = w - pad * 2;
+const H = h - pad * 2;
+const short = Math.min(w, h);
+const land = w > h;
+const tablet = short >= 460;
+const boost = clamp(short / 600, 1, 1.6);
+const side = land && count <= 2;
+const cols = land ? count : count <= 2 ? 1 : 2;
+const rows = Math.ceil(count / cols);
+const bar = { w: W, h: 0, k: 1, info: 0, acts: 0, stacked: false, pad: 0 };
+if (side) {
+const share = count === 1 ? (tablet ? 0.34 : 0.38) : tablet ? 0.22 : 0;
+const max = count === 1 ? 420 * boost : 320;
+bar.w = round(clamp((W - GAP) * share, W < 560 ? 168 : 184, max));
+bar.h = H;
+bar.k = tablet || count === 1 ? clamp(Math.min(bar.w / 184, H / 299), 1, 1.75 * boost) : 1;
+bar.info = round((H < 226 ? 90 : 102) * bar.k);
+bar.acts = round((H < 226 ? 40 : 48) * bar.k);
+} else {
+bar.k = tablet ? clamp(Math.min(1.35 * boost, 1 + (short - 480) / 200, w / (land ? 700 : 380)), 1, 2.2) : 1;
+const low = land ? h < 340 : h < 640;
+bar.pad = round((low ? 5 : 8) * bar.k);
+bar.stacked = !land;
+bar.info = round((low ? 46 : 58) * bar.k);
+bar.acts = round((low ? (land ? 46 : 50) : 58) * bar.k);
+bar.h = 2 * bar.pad + 2 + (land ? Math.max(bar.info, bar.acts) : bar.info + GAP + bar.acts);
+}
+const gridW = side ? W - bar.w - GAP : W;
+const cellW = Math.floor((gridW - GAP * (cols - 1)) / cols);
+const cellH = Math.floor(((side ? H : H - bar.h - GAP) - GAP * (rows - 1)) / rows);
+const box = (x, y, bw, bh) => ({ x: round(x), y: round(y), w: round(bw), h: round(bh) });
+const panels = Array.from({ length: count }, (_, i) => {
+const col = i % cols;
+const row = Math.floor(i / cols);
+const alone = cols === 2 && i === count - 1 && col === 0;
+const x = side && i === 1 ? cellW + bar.w + 2 * GAP : col * (cellW + GAP);
+return box(pad + x, pad + row * (cellH + GAP), alone ? W : cellW, cellH);
+});
+const bx = side ? pad + cellW + GAP : pad;
+const by = side ? pad : pad + H - bar.h;
+const edge = side ? 0 : bar.pad + 1;
+const iw = bar.w - 2 * edge;
+const infoW = land ? round(clamp(iw * 0.5, 262, 292 * bar.k)) : iw;
+const acts = ((land ? iw - infoW - GAP : iw) - 2 * GAP) / bar.k;
+const small = side ? Math.floor((bar.w - GAP) / 2)
+: round(Math.max(58, Math.min(Math.max(land ? (iw < 560 ? 66 : 76) : 84, Math.min(96, em.act * 14 + 8)), em.pass ? (acts - em.pass * 15 - 10) / 2 : 999)) * bar.k);
+const place = { bar: box(bx, by, bar.w, bar.h) };
+if (side) {
+place.box = box(bx, by, bar.w, bar.info);
+place.pass = box(bx, by + bar.info + GAP, bar.w, H - bar.info - bar.acts - 2 * GAP);
+place.undo = box(bx, by + H - bar.acts, small, bar.acts);
+place.end = box(bx + bar.w - small, by + H - bar.acts, small, bar.acts);
+} else {
+const x = bx + edge;
+const y = by + edge + (land ? 0 : bar.info + GAP);
+const ah = land ? bar.h - 2 * edge : bar.acts;
+const passX = x + (land ? infoW + GAP : 0);
+place.box = box(x, by + edge, infoW, land ? ah : bar.info);
+place.end = box(x + iw - small, y, small, ah);
+place.undo = box(x + iw - 2 * small - GAP, y, small, ah);
+place.pass = box(passX, y, x + iw - 2 * small - 2 * GAP - passX, ah);
+}
+const bk = (v) => round(v * bar.k);
+const room = { w: place.box.w - 2 - 10, h: place.box.h - 2 - 10 };
+const setH = side ? Math.floor((room.h - 6) / 2) : room.h;
+const setY = side ? 5 + setH + 6 : 5;
+const rulesW = Math.min(bk(Math.max(side ? 50 : 48, Math.min(side ? 70 : 78, em.rules * 14 + 12))), side ? room.w - 6 - 90 : Infinity);
+const people = side ? room.w - rulesW - 6 : bk(108);
+const one = Math.min(bk(36), Math.floor(people * 0.34));
+const peopleX = side ? 5 : 5 + room.w - rulesW - 6 - people;
+const setup = {
+kinds: box(5, 5, side ? room.w : room.w - rulesW - people - 12, setH),
+fewer: box(peopleX, setY, one, setH),
+people: box(peopleX + one, setY, people - 2 * one, setH),
+morePeople: box(peopleX + people - one, setY, one, setH),
+rules: box(5 + room.w - rulesW, setY, rulesW, setH),
+};
+const clockChars = Math.floor((room.w / bar.k - (side ? 102 : 216) - 12 * (em.clock - KOREAN.clock + (side ? 0 : em.inning - KOREAN.inning))) / 13.6);
+const fit = (size, room0, word) => (word > 0 ? Math.min(size, Math.floor(((room0 / bar.k - 8) / word) * 10) / 10) : size);
+const barText = {
+pass: fit(18, place.pass.w, em.pass), act: fit(14, small, em.act), rules: fit(14, rulesW, em.rules), kind: fit(14, setup.kinds.w, em.kind),
+};
+const k = tablet ? clamp(Math.min(cellW / 160, cellH / 250), 1, 1.6 * boost) : 1;
+const dense = cellW < (tablet && cols >= 5 ? 260 : 240);
+const compact = cellH / k < 215;
+const px = (v) => round(v * k);
+const ring = count === 1 ? { outer: 4, inner: 2 }
+: count === 2 ? { outer: px(compact ? 7 : 10), inner: px(2) }
+: { outer: px(dense || compact ? 5 : 7), inner: px(dense || compact ? 3 : 4) };
+const padX = px(dense ? 8 : 12);
+const padT = px(compact ? 4 : 8);
+const padB = px(compact ? 5 : 8);
+const inner = cellW - 2 * (ring.outer + padX);
+const innerH = cellH - 2 * ring.outer - padT - padB;
+const top = px(dense || compact ? 23 : 27);
+const meta = innerH / k < 118 ? 0 : px(compact ? 15 : 18);
+const extraW = extras ? px(64) : 0;
+const stepW = Math.min(px(dense || compact ? 38 : 44), Math.floor((inner - extraW - 13) / 2));
+const steppers = stepW >= px(30) && !(compact && inner < px(extras ? 236 : 126));
+const merged = compact || (inner >= 260 * k && cellH < 300 * k);
+const buttons = fresh || steppers || extras || finish;
+const step = px(!buttons ? 22 : dense || compact ? 38 : 42);
+const info = merged ? 0 : px(25);
+const foot = info + step;
+const scoreH = innerH - top - meta - foot;
+const free = inner - (extras && !fresh ? extraW + px(4) : 0);
+const words = merged ? free - (steppers ? 2 * (stepW + px(4)) : 0) : inner;
+const finishW = (inner - 6) / 2 - 7;
+const finishBrief = finishW < 4 * 10;
+const text = {
+name: px(dense || compact ? 16 : 19), goal: px(dense || compact ? 13 : 14), meta: px(12.5),
+remaining: px(dense || compact ? 14 : 16), run: px(12.5), tip: px(dense ? 12.5 : 14), button: px(dense ? 13 : 14.5),
+finish: Math.min(px(dense ? 13 : 14.5), Math.floor(finishW / (finishBrief ? 2.2 : 4))),
+};
+const digitsW = digits * DIGIT;
+const long = (em.remaining + digitsW) * text.remaining;
+const brief = (em.remainingBrief + digitsW) * text.remaining;
+const run = (em.run + digitsW) * text.run;
+const runBrief = (em.runBrief + digitsW) * text.run;
+const say = long + 8 + run <= words ? { remaining: 'long', run: 'long' }
+: long + 8 + runBrief <= words ? { remaining: 'long', run: 'brief' }
+: brief + 6 + runBrief <= words ? { remaining: 'brief', run: 'brief' }
+: { remaining: brief <= words ? 'brief' : 'number', run: null };
+const metaEm = (fourBall ? 6.6 : 5.6) + (fourBall ? 4.6 : 2.8) + 0.8 + (em.average - KOREAN.average) + (em.highrun - KOREAN.highrun);
+return {
+land, side, tablet, cols, rows, bar, barText, cellW, cellH, panels, place, setup, clockChars, k, dense, compact,
+merged, ring, padX, padT, padB, inner, top, meta, info, step, stepW, extraW, foot, scoreH, steppers, text, say, words,
+goalWord: inner >= ((fourBall ? 190 : 176) + 14 * (em.goal - KOREAN.goal)) * k,
+setWord: em === KOREAN || inner >= (em.goal + 0.35 + digitsW) * text.button + 25,
+showHighrun: inner >= metaEm * text.meta,
+showInnings: !dense && inner >= (metaEm + 4 + em.inningUnit - KOREAN.inningUnit) * text.meta,
+tip: merged && fresh && !meta ? null : (merged ? free : inner) >= em.tip * text.tip ? 'long' : (merged ? free : inner) >= em.tipBrief * text.tip ? 'brief' : null,
+finishBrief,
+longFinish: words >= 12 * text.remaining,
+score: Math.floor(Math.max(18, Math.min(scoreH * 0.98, (inner * 0.97) / (Math.max(2, digits) * DIGIT), 190 * Math.max(1, k)))),
+};
+}
+const AWAKE_IDLE_MS = 30 * 60 * 1000;
+function keepAwake({ nav = navigator, doc = document, onFail } = {}) {
+let wanted = false;
+let lock = null;
+let asking = false;
+let retry = false;
+let idle = 0;
+const drop = () => {
+const held = lock;
+lock = null;
+held?.release?.().catch(() => {});
+};
+async function ask(tapped) {
+if (asking) { retry = retry || tapped; return; }
+if (!wanted || lock || doc.visibilityState !== 'visible') return;
+if (!nav.wakeLock?.request) { if (tapped) onFail?.(); return; }
+asking = true;
+try {
+const got = await nav.wakeLock.request('screen');
+got.addEventListener?.('release', () => { if (lock === got) lock = null; });
+lock = got;
+if (!wanted) drop();
+} catch {
+if (tapped && !retry && doc.visibilityState === 'visible') onFail?.();
+} finally {
+asking = false;
+if (retry) { retry = false; ask(true); }
+}
+}
+doc.addEventListener('visibilitychange', () => { if (doc.visibilityState === 'visible') ask(false); });
+const rest = () => { wanted = false; clearTimeout(idle); drop(); };
+const want = (tapped) => {
+wanted = true;
+clearTimeout(idle);
+idle = setTimeout(rest, AWAKE_IDLE_MS);
+ask(tapped);
+};
+return {
+start: () => want(false),
+touch: () => want(true),
+stop: rest,
+};
+}
+const APP_CAN_TAKE = false;
+const MAX_LINK_DATA = 60000;
+function gameShare(game, { tableSize, isNamed = () => true, now = Date.now() } = {}) {
+const r = computeResult(game);
+if (!r.finished) return null;
+const { players, events, ...rest } = game;
+const live = resolveLiveEvents(events);
+const rankOf = (slot) => r.ranks.find((unit) => unit.slots.includes(slot))?.rank ?? null;
+const plain = (name) => String(name ?? '').replace(/\s+/g, '').toLowerCase();
+const names = r.players.map((p) => plain(p.name));
+const same = (i) => names.indexOf(names[i]) !== i || names.lastIndexOf(names[i]) !== i;
+const people = r.players.map((p, i) => ({
+key: `p${i + 1}`,
+origins: isNamed(p.slot) && !same(i) ? [`n:${names[i]}`] : [],
+name: p.name, handicap3c: null, handicap4b: null, games: 1,
+...(same(i) && { ambiguousName: true }),
+}));
+return {
+format: 'billiards-games', version: people.some((p) => p.ambiguousName) ? 2 : 1, exportedAt: now, sender: null, session: null, people,
+data: {
+games: [{
+...rest, sessionId: null, tableSize: resolveTableSize(game.discipline, tableSize ?? game.tableSize), pauses: game.pauses ?? [],
+endedAt: live[live.length - 1].at, playedMs: playedMs(events, { startedAt: game.startedAt, pauses: game.pauses ?? null }), endReason: r.endReason,
+}],
+players: r.players.map((p, i) => ({
+slot: p.slot, teamId: players[p.slot].teamId ?? p.slot, nameSnapshot: p.name, target: p.target, handicapSource: players[p.slot].handicapSource,
+score: p.score, innings: p.innings, scoringInnings: p.scoringInnings ?? null, blankInnings: p.blankInnings ?? null, maxDrought: p.maxDrought ?? null,
+highrun: p.highrun, rank: rankOf(p.slot), gameId: game.id, personKey: people[i].key,
+})),
+events: events.map((e) => ({ ...e, gameId: game.id })),
+},
+};
+}
+async function pressed(text) {
+if (typeof CompressionStream !== 'function') return null;
+const stream = new Blob([text]).stream().pipeThrough(new CompressionStream('deflate'));
+const bytes = new Uint8Array(await new Response(stream).arrayBuffer()).subarray(2, -4);
+let bin = '';
+for (const b of bytes) bin += String.fromCharCode(b);
+return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+async function appLink(game, { store, android = /Android/i.test(navigator.userAgent), ...how } = {}) {
+const share = gameShare(game, how);
+const data = share && await pressed(JSON.stringify(share)).catch(() => null);
+if (!data || data.length > MAX_LINK_DATA) return null;
+const query = `r?t=${Date.now().toString(36)}&d=${data}`;
+return android ? `intent://${query}#Intent;scheme=billiards;S.browser_fallback_url=${encodeURIComponent(store)};end` : `billiards://${query}`;
+}
+const KEY_KO = 'everboard.board.v1';
+const FOUR = DISCIPLINE.FOUR_BALL;
+const THREE = DISCIPLINE.THREE_CUSHION;
+function startBoard({ locale, links }) {
+const KEY = locale.lang === 'ko' ? KEY_KO : `${KEY_KO}.abroad`;
+const $ = (id) => document.getElementById(id);
+const t = (key, params = {}) => (locale.text[key] ?? key).replace(/\{\{(\w+)\|([^|}]*)\|([^}]*)\}\}/g, (m, name, one, many) => (Number(params[name]) === 1 ? one : many))
+.replace(/\{\{(\w+)\}\}/g, (m, name) => (name in params ? String(params[name]) : m));
+const words = locale.lang === 'ko' ? undefined : wordsOf((key) => bareWord(locale.text[key]));
+const number = { decimal: locale.decimal, count: (value) => t('countUnit', { value }) };
+const nameOf = (n) => t('player', { n });
+const word = (d) => (d === FOUR ? t('suji') : t('target'));
+function make(tag, props = {}, ...kids) {
+const el = document.createElement(tag);
+for (const [name, value] of Object.entries(props)) {
+if (value == null || value === false) continue;
+if (name === 'text') el.textContent = value;
+else if (name === 'click') el.addEventListener('click', value);
+else if (name === 'cls') el.className = value;
+else el.setAttribute(name, value === true ? '' : value);
+}
+if (tag === 'button' && !props.type) el.type = 'button';
+el.append(...kids.filter(Boolean));
+return el;
+}
+const icon = (id) => {
+const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+svg.setAttribute('class', 'icon');
+svg.setAttribute('viewBox', '0 0 24 24');
+svg.setAttribute('aria-hidden', 'true');
+const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+use.setAttribute('href', `#${id}`);
+svg.append(use);
+return svg;
+};
+let canSave = true;
+const read = () => {
+try { return JSON.parse(localStorage.getItem(KEY) ?? 'null'); } catch { return null; }
+};
+const S = { settings: null, game: null, last: null, learned: {}, offered: null, q: '', rev: 0 };
+function save() {
+S.rev += 1;
+const { settings, game, last, learned, offered, q, rev } = S;
+try { localStorage.setItem(KEY, JSON.stringify({ v: 1, settings, game, last, learned, offered, q, rev })); canSave = true; } catch { canSave = false; }
+}
+function adopt(data) {
+S.settings = cleanSettings(data?.settings, locale);
+S.game = readGame(data?.game) ?? makeGame(S.settings, { nameOf });
+S.last = readGame(data?.last);
+S.learned = { ...data?.learned };
+S.offered = data?.offered ?? null;
+S.q = data?.q ?? '';
+S.rev = Number(data?.rev) || 0;
+}
+let R = null;
+let quietUntil = 0;
+const awake = keepAwake({ onFail: () => tell('mayDim') });
+function act(type, options) {
+const next = press(S.game, type, options);
+if (next === S.game) return false;
+S.game = next;
+awake.touch();
+if (type === EVENT.SCORE) S.learned.s = 1;
+if (type === EVENT.MISS) S.learned.p = 1;
+save();
+if (!canSave) tell('noSave');
+draw({ pop: type === EVENT.SCORE || type === EVENT.BANK || type === EVENT.ADJUST ? options?.slot ?? R.currentSlot : null });
+return true;
+}
+const canUndo = () => !isFresh(S.game) || Boolean(S.last);
+function undo() {
+if (!isFresh(S.game)) { act(EVENT.UNDO); return; }
+if (!S.last) return;
+S.game = S.last;
+S.last = null;
+S.settings = settingsFrom(S.game);
+save();
+draw();
+}
+function newGame() {
+if (!isFresh(S.game)) S.last = S.game;
+S.game = makeGame(S.settings, { nameOf });
+save();
+draw();
+}
+function choose(change) {
+S.settings = cleanSettings({ ...S.settings, ...change }, locale);
+S.game = makeGame(S.settings, { nameOf });
+save();
+draw();
+}
+function settingsFrom(game) {
+const { rule, discipline: d, players } = game;
+const s = { ...S.settings, t: { ...S.settings.t, [d]: [...S.settings.t[d]] }, names: [...S.settings.names], d, n: players.length };
+players.forEach((p, i) => { s.t[d][i] = p.target; s.names[i] = p.nameSnapshot === nameOf(i + 1) ? '' : p.nameSnapshot; });
+if (d === THREE) Object.assign(s, { bank: rule.bankShotPoints, equal: rule.equalizingInning });
+else Object.assign(s, { cushion: rule.finishCushion, finishBank: rule.finishBank });
+return cleanSettings({ ...s, first: rule.firstPlayerBall }, locale);
+}
+function rename(i, name) {
+S.settings = cleanSettings({ ...S.settings, names: S.settings.names.map((v, k) => (k === i ? name : v)) }, locale);
+S.game = { ...S.game, players: S.game.players.map((p, k) => (k === i ? { ...p, nameSnapshot: S.settings.names[i] || nameOf(i + 1) } : p)) };
+save();
+draw();
+}
+const app = $('app');
+let panels = [];
+let L = null;
+const zoomProbe = $('zoom');
+const textZoom = () => {
+const z = zoomProbe.offsetWidth / 100;
+return z > 0.5 && z < 4 ? z : 1;
+};
+function buildPanels(count) {
+for (const old of panels) old.root.remove();
+panels = Array.from({ length: count }, (_, i) => {
+const el = {
+hit: make('button', { cls: 'hit', click: () => tap(i) }),
+name: make('button', { cls: 'name', click: () => nameSheet(i) }),
+goal: make('span', { cls: 'goal' }),
+avg: make('span'), hr: make('span'), inn: make('span'),
+score: make('b', { cls: 'num' }),
+remain: make('b', { cls: 'remain' }), run: make('span', { cls: 'run' }),
+minus: make('button', { cls: 'step minus', text: '−', click: () => act(EVENT.ADJUST, { slot: i, steps: -1 }) }),
+plus: make('button', { cls: 'step plus', text: '＋', click: () => act(EVENT.SCORE, { slot: i }) }),
+cushion: make('button', { cls: 'extra', click: () => act(EVENT.CUSHION, { slot: i }) }),
+bank: make('button', { cls: 'extra', click: () => act(EVENT.BANK, { slot: i }) }),
+set: make('button', { cls: 'set', click: () => targetSheet(i) }),
+};
+el.root = make('section', { cls: 'panel' }, el.hit, make('i', { cls: 'ring', 'aria-hidden': 'true' }),
+make('div', { cls: 'top' }, el.name, el.goal),
+make('div', { cls: 'meta', 'aria-hidden': 'true' }, el.avg, el.hr, el.inn),
+make('div', { cls: 'score', 'aria-hidden': 'true' }, el.score),
+make('div', { cls: 'foot' }, make('div', { cls: 'info' }, el.remain, el.run), el.minus, el.plus, el.cushion, el.bank, el.set));
+$('bar').before(el.root);
+return el;
+});
+}
+const again = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+function tap(i) {
+if (R.finished) return;
+if (R.currentSlot !== i) { act(EVENT.MISS); return; }
+if (R.players[i].awaitingFinish) { again(panels[i].root, 'nudge'); return; }
+act(EVENT.SCORE, { slot: i });
+}
+const goalDigits = () => Math.max(...R.players.map((p) => String(boardUnits(p.target, R.discipline)).length));
+function draw({ pop = null } = {}) {
+R = computeResult(S.game);
+const count = R.players.length;
+const fresh = isFresh(S.game);
+const d = R.discipline;
+if (panels.length !== count) buildPanels(count);
+const edge = getComputedStyle($('edges'));
+const room = (a, b) => (parseFloat(edge[a]) || 0) + (parseFloat(edge[b]) || 0);
+L = layoutFor(window.innerWidth - room('paddingLeft', 'paddingRight'), window.innerHeight - room('paddingTop', 'paddingBottom'), count,
+{ digits: goalDigits(), extras: d === THREE && R.rule.bankShotPoints > 1, fourBall: d === FOUR, fresh, finish: d === FOUR && (R.rule.finishCushion > 0 || R.rule.finishBank > 0), words });
+place(fresh);
+panels.forEach((el, i) => drawPanel(el, R.players[i], { fresh, count, pop: pop === i }));
+if (locale.fourBall) {
+$('three').setAttribute('aria-pressed', String(d === THREE));
+$('four').setAttribute('aria-pressed', String(d === FOUR));
+}
+$('people').textContent = t('people', { n: count });
+$('fewer').disabled = count <= 1;
+$('morePeople').disabled = count >= MAX_PLAYERS;
+$('inningWord').textContent = d === FOUR ? `${t('fourBall')} · ${t('inning')}` : t('inning');
+$('inning').textContent = R.displayInning;
+$('pass').disabled = R.finished;
+$('undo').disabled = !canUndo();
+$('end').disabled = fresh || R.finished;
+tick();
+drawResult();
+if (R.finished) awake.stop();
+const up = R.players.find((p) => p.slot === R.currentSlot);
+if (!fresh && !R.finished) $('live').textContent = t('sayTurn', { name: up.name, score: boardUnits(up.score, d), inning: up.innings + 1 });
+}
+function place(fresh) {
+app.className = ['app', L.side ? 'side' : L.land ? 'wide' : 'tall', L.merged && 'merged', fresh && 'fresh', !L.meta && 'nometa'].filter(Boolean).join(' ');
+const z = textZoom();
+const px = (name, value) => app.style.setProperty(`--${name}`, `${value}px`);
+const size = (name, value) => px(name, Math.round((value / z) * 100) / 100);
+const put = (el, r) => Object.assign(el.style, { left: `${r.x}px`, top: `${r.y}px`, width: `${r.w}px`, height: `${r.h}px` });
+panels.forEach((el, i) => put(el.root, L.panels[i]));
+for (const [id, r] of [...Object.entries(L.place), ...Object.entries(L.setup)]) put($(id), r);
+px('ring', L.ring.outer); px('ring-in', L.ring.inner); px('pad-x', L.padX); px('pad-t', L.padT); px('pad-b', L.padB);
+px('top-h', L.top); px('meta-h', L.meta); px('info-h', L.info); px('step-h', L.step); px('step-w', L.stepW); px('extra-w', L.extraW); px('score-h', L.scoreH); px('tip-h', Math.round(L.text.tip * 1.6));
+app.style.setProperty('--bk', L.bar.k / z);
+size('fs-score', L.score); size('fs-name', L.text.name); size('fs-goal', L.text.goal); size('fs-meta', L.text.meta);
+for (const [name, value] of Object.entries(L.barText)) app.style.setProperty(`--fs-${name}`, value);
+size('fs-remain', L.text.remaining); size('fs-run', L.text.run); size('fs-tip', L.text.tip); size('fs-button', L.text.button); size('fs-finish', L.text.finish);
+}
+function drawPanel(el, p, { fresh, count, pop }) {
+const d = R.discipline;
+const four = d === FOUR;
+const active = !R.finished && R.currentSlot === p.slot;
+const color = playerColor(p.slot, swapCueFor(R.rule));
+const look = count > 1 ? litPanelColors(color, { active, panelCount: count })
+: { bg: color.base, ink: color.ink, inkSoft: withAlpha(color.ink, SOFT_INK_ALPHA), edge: active ? '#FFFFFF' : color.base, edgeInner: null };
+const style = el.root.style;
+style.setProperty('--bg', look.bg);
+style.setProperty('--ink', look.ink);
+style.setProperty('--soft', look.inkSoft);
+style.setProperty('--edge', look.edge);
+style.setProperty('--edge-in', active ? look.edgeInner ?? 'rgba(0,0,0,.55)' : 'transparent');
+style.setProperty('--line', withAlpha(look.ink, 0.34));
+style.setProperty('--chip', blend(look.bg, '#000000', CHIP_SHADE));
+el.root.classList.toggle('on', active);
+const units = (points) => boardUnits(points, d);
+const score = units(p.score);
+const goal = four ? p.target : units(p.target);
+el.name.replaceChildren(make('span', { text: p.name }), ...(fresh ? [icon('i-pen')] : []));
+el.name.disabled = !fresh;
+el.name.setAttribute('aria-label', fresh ? t('nameOf', { name: p.name }) : p.name);
+el.goal.textContent = L.goalWord ? t('targetSet', { word: word(d), value: goal }) : String(goal);
+el.goal.classList.toggle('chip', four);
+fitName(el, p.name, L.panels[p.slot].w - 2 * (L.ring.outer + L.padX), four);
+el.avg.textContent = `${t('average')} ${averageText(p.liveAverage ?? p.average, d, number)}`;
+el.hr.textContent = L.showHighrun ? `${t('highrun')} ${highrunText(p.liveHighrun, d, number)}` : '';
+el.inn.textContent = L.showInnings ? `${p.innings} ${t('inningUnit')}` : '';
+el.score.textContent = score;
+if (pop) again(el.score, 'pop');
+const nextUp = count > 1 && p.slot === nextSlot();
+const tip = R.finished || !L.tip || p.awaitingFinish ? null
+: active && !S.learned.s ? (L.tip === 'long' ? 'tipScore' : 'tipScoreBrief')
+: nextUp && !S.learned.p ? (L.tip === 'long' ? 'tipPass' : 'tipPassBrief')
+: count === 1 && !S.learned.p && !fresh && L.tip === 'long' && p.runInInning < 2 ? 'tipPassSolo' : null;
+const left = [p.cushionLeft > 0 && `${t('finishCushion')} ${p.cushionLeft}`, p.bankLeft > 0 && `${t('finishBank')} ${p.bankLeft}`].filter(Boolean).join(' · ');
+const rest = units(p.remaining);
+el.remain.textContent = tip ? t(tip)
+: p.finished ? t('reached')
+: p.awaitingFinish ? (L.longFinish ? t('finishLeft', { detail: left }) : t('finishBrief'))
+: L.say.remaining === 'long' ? `${t('remaining', { points: rest })} ${rest}` : L.say.remaining === 'brief' ? `${t('remainingBrief', { points: rest })} ${rest}` : String(rest);
+el.remain.classList.toggle('tip', Boolean(tip));
+el.run.textContent = !tip && active && !p.awaitingFinish && p.runInInning > 0 && L.say.run ? t(L.say.run === 'long' ? 'run' : 'runBrief', { points: units(p.runInInning) }) : '';
+const finishing = active && p.awaitingFinish;
+const twoPoint = active && !four && R.rule.bankShotPoints > 1;
+const show = (button, on) => { button.hidden = !on; };
+show(el.set, fresh);
+const steppers = !fresh && !finishing && L.steppers && !(L.merged && tip);
+show(el.minus, steppers);
+show(el.plus, steppers);
+show(el.cushion, finishing && p.cushionLeft > 0);
+show(el.bank, (finishing && p.bankLeft > 0) || (twoPoint && !fresh));
+el.root.classList.toggle('finishing', Boolean(finishing));
+el.minus.disabled = !active;
+el.plus.disabled = !active;
+el.minus.setAttribute('aria-label', t('sayMinus', { name: p.name }));
+el.plus.setAttribute('aria-label', t('sayPlus', { name: p.name }));
+const finishWord = (long, brief, n) => (L.finishBrief ? `${t(brief)} ${n}` : L.merged || !L.longFinish ? `${t(long)} ${n}` : t(long));
+el.cushion.textContent = finishWord('finishCushion', 'markCushion', p.cushionLeft);
+el.bank.textContent = twoPoint ? t('bank', { points: R.rule.bankShotPoints }) : finishWord('finishBank', 'markBank', p.bankLeft);
+el.set.textContent = L.setWord ? t('targetSet', { word: word(d), value: goal }) : String(goal);
+el.set.append(icon('i-pen'));
+el.set.setAttribute('aria-label', t('targetOf', { name: p.name, word: word(d) }));
+el.hit.disabled = R.finished;
+el.hit.setAttribute('aria-label', t(active ? 'sayScore' : 'sayPass', { name: p.name, score }));
+}
+function fitName(el, name, width, chip) {
+const want = Math.min(emWidth(name), 5.4);
+const goalW = emWidth(el.goal.textContent) * L.text.goal + (chip ? 12 : 0) + 8;
+const least = L.text.name * 0.78;
+const both = (width - goalW) / want;
+el.goal.hidden = isFresh(S.game) || both < least;
+const size = Math.min(L.text.name, el.goal.hidden ? width / want : both);
+el.name.style.fontSize = `${Math.round((Math.max(least, size) / textZoom()) * 100) / 100}px`;
+}
+function nextSlot() {
+const n = R.players.length;
+for (let step = 1; step < n; step += 1) {
+const p = R.players[(R.currentSlot + step) % n];
+if (!p.finished) return p.slot;
+}
+return null;
+}
+const clockText = (ms) => {
+const s = Math.floor(ms / 1000);
+const two = (v) => String(v).padStart(2, '0');
+return s >= 3600 ? `${Math.floor(s / 3600)}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}` : `${Math.floor(s / 60)}:${two(s % 60)}`;
+};
+function tick() {
+if (isFresh(S.game)) return;
+const text = clockText(livePlayedMs(S.game.events, Date.now(), { startedAt: S.game.startedAt, running: !R.finished, pauses: S.game.pauses ?? null }));
+$('clock').textContent = text;
+$('clockWord').hidden = text.length > L.clockChars;
+}
+setInterval(() => { if (document.visibilityState === 'visible') tick(); }, 1000);
+function drawResult() {
+const view = $('result');
+const was = !view.hidden;
+view.hidden = !R.finished;
+app.inert = R.finished;
+if (!R.finished) return;
+if (!was) {
+quietUntil = Date.now() + 700;
+$('cards').scrollTop = 0;
+$('live').textContent = '';
+}
+const d = R.discipline;
+const solo = R.players.length === 1;
+$('overTitle').textContent = R.isDraw && !solo ? t('draw') : t('over');
+const reason = { target: 'reasonTarget', allFinished: 'reasonAllFinished', stopped: 'reasonStopped' }[R.endReason] ?? 'reasonTarget';
+const minutes = Math.round(playedMs(S.game.events, { startedAt: S.game.startedAt, pauses: S.game.pauses ?? null }) / 60000);
+$('overLine').textContent = [t(reason), t('innings', { n: R.displayInning }), minutes > 0 && t('minutes', { n: minutes })].filter(Boolean).join(' · ');
+const rankOf = (slot) => R.ranks.find((u) => u.slots.includes(slot))?.rank ?? 99;
+const cards = [...R.players].sort((a, b) => rankOf(a.slot) - rankOf(b.slot) || a.slot - b.slot).map((p) => {
+const rank = rankOf(p.slot);
+const color = playerColor(p.slot, swapCueFor(R.rule));
+const stat = (label, value) => make('div', {}, make('dt', { text: label }), make('dd', { text: value }));
+const name = make('button', { cls: 'who', click: () => nameSheet(p.slot), 'aria-label': t('nameOf', { name: p.name }) }, make('span', { text: p.name }), icon('i-pen'));
+return make('section', { cls: rank === 1 && !solo ? 'card win' : 'card' },
+make('div', { cls: 'cardhead' }, make('i', { cls: 'dot', style: `background:${color.base}` }), name,
+d === FOUR && make('small', { text: t('targetSet', { word: t('suji'), value: p.target }) }),
+!solo && make('em', { text: locale.ranks?.[rank - 1] ?? t('rank', { n: rank }) })),
+make('dl', {}, stat(t('score'), scoreOfTarget(p.score, p.target, d)), stat(t('inning'), p.scoringInnings ?? p.innings),
+stat(t('average'), averageText(p.average, d, number)), stat(t('highrun'), highrunText(p.highrun, d, number))),
+inningGrid(p, color, d));
+});
+$('cards').replaceChildren(...cards);
+drawOffer();
+}
+function inningGrid(p, color, d) {
+const peak = Math.max(1, ...p.inningScores);
+const best = p.highrun > 0 ? p.inningScores.indexOf(p.highrun) : -1;
+const marks = p.inningScores.map((_, i) => {
+const shots = (type) => p.finishShots.filter((s) => s.inning === i + 1 && s.type === type).length;
+const cushions = shots('cushion');
+const banks = shots('bank') + (p.bankByInning?.[i] ?? 0);
+return [cushions && `${t('markCushion')}${cushions}`, banks && `${t('markBank')}${banks}`].filter(Boolean);
+});
+const rows = Math.max(0, ...marks.map((m) => m.length));
+return make('ol', { cls: 'cells' }, ...p.inningScores.map((points, i) => {
+const head = make('i', { text: i + 1 });
+if (points > 0) head.style.background = withAlpha(color.deep, 0.16 + 0.3 * (points / peak));
+const shown = cellNumber(points, d);
+const cell = make('li', { cls: i === best ? 'best' : null }, head, make('b', { cls: String(shown).length > 2 ? 'small' : null, text: points > 0 ? shown : '·' }),
+...Array.from({ length: rows }, (_, k) => make('small', { text: marks[i][k] ?? '' })));
+if (i === best) cell.style.borderColor = color.deep;
+return cell;
+}));
+}
+const store = links.go && `${links.go}?c=web`;
+function drawOffer() {
+$('offer').hidden = !store;
+if (!store) return;
+const first = !S.offered || S.offered === S.game.id;
+if (!S.offered) { S.offered = S.game.id; save(); }
+const door = make('a', { href: store, target: '_blank', rel: 'noopener', cls: first ? 'offerbtn' : 'quiet', text: t(first ? 'offerButton' : 'offerQuiet') });
+$('offer').className = first ? 'offer first' : 'offer';
+$('offer').replaceChildren(...[first && make('p', { text: t('offer') }), APP_CAN_TAKE && make('button', { cls: 'offerbtn', click: keepSheet, text: t('keepButton') }), door].filter(Boolean));
+}
+function keepSheet() {
+const sizes = S.game.discipline === THREE ? [['large', t('keepLarge')], ['medium', t('keepMedium')]] : [['medium', t('keepOpen')]];
+const game = S.game;
+const doors = sizes.map(([tableSize, text]) => {
+const a = make('a', { cls: 'plain', text });
+appLink(game, { tableSize, store, isNamed: (slot) => game.players[slot].nameSnapshot !== nameOf(slot + 1) })
+.then((href) => { if (href) a.href = href; else a.replaceWith(make('p', { cls: 'hint', text: t('keepFail') })); });
+return a;
+});
+sheet(t('keepButton'), make('p', { cls: 'was', text: t(sizes.length > 1 ? 'keepAsk' : 'keepHint') }), make('div', { cls: 'stack' }, ...doors),
+make('p', { cls: 'links' }, make('a', { href: store, target: '_blank', rel: 'noopener', text: t('keepStore') })));
+}
+const veil = $('veil');
+let backTo = null;
+function sheet(title, ...body) {
+if (veil.hidden) backTo = document.activeElement;
+const x = make('button', { cls: 'x', click: closeSheet, 'aria-label': t('close') }, icon('i-x'));
+$('sheet').replaceChildren(make('div', { cls: 'sheethead' }, make('h2', { id: 'sheetTitle', text: title }), x), ...body.filter(Boolean));
+veil.classList.remove('high');
+veil.hidden = false;
+}
+function closeSheet() {
+if (veil.hidden) return;
+veil.hidden = true;
+$('sheet').replaceChildren();
+backTo?.focus?.({ preventScroll: true });
+backTo = null;
+}
+veil.addEventListener('click', (e) => { if (e.target === veil && !veil.dataset.must) closeSheet(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !veil.dataset.must) closeSheet(); });
+function nameSheet(i) {
+const input = make('input', { id: 'nameInput', type: 'text', maxlength: locale.nameMax ?? 12, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'done', placeholder: nameOf(i + 1), 'aria-label': t('nameTitle') });
+input.value = S.settings.names[i];
+const done = (e) => { e.preventDefault(); rename(i, input.value); closeSheet(); };
+const form = make('form', { cls: 'nameform' }, input, make('button', { type: 'submit', cls: 'go', text: t('ok') }));
+form.addEventListener('submit', done);
+sheet(t('nameTitle'), form, make('p', { cls: 'hint', text: t('nameHint') }));
+veil.classList.add('high');
+input.focus();
+}
+function targetSheet(i) {
+const { d, n } = S.settings;
+const { step } = targetLimits(d);
+const set = (value) => {
+const next = clampTarget(value, d);
+choose({ t: { ...S.settings.t, [d]: S.settings.t[d].map((v, k) => (k === i ? next : v)) } });
+};
+const now = S.settings.t[d][i];
+const tabs = n > 1 && make('div', { cls: 'tabs' }, ...R.players.map((p, k) => make('button', { cls: 'tab', 'aria-pressed': String(k === i), click: () => targetSheet(k) },
+make('span', { text: S.settings.names[k] || (n > 4 ? k + 1 : p.name) }), make('i', { cls: 'dot', style: `background:${playerColor(k, swapCueFor(R.rule)).base}` }), make('b', { text: S.settings.t[d][k] }))));
+const nudge = (by) => { set(S.settings.t[d][i] + by); targetSheet(i); };
+sheet(word(d), tabs,
+make('div', { cls: 'chips' }, ...TARGET_CHIPS[d].map((value) => make('button', {
+text: value, 'aria-pressed': String(value === now),
+click: () => { set(value); if (i + 1 < n) targetSheet(i + 1); else closeSheet(); },
+}))),
+make('div', { cls: 'fine' }, make('button', { cls: 'round', text: '−', 'aria-label': t('less'), click: () => nudge(-step) }), make('b', { text: now }),
+make('button', { cls: 'round', text: '＋', 'aria-label': t('more'), click: () => nudge(step) }), make('button', { cls: 'go', text: t('ok'), click: closeSheet })),
+n > 1 && make('p', { cls: 'hint', text: t('targetHint') }));
+}
+function rulesSheet() {
+const s = S.settings;
+const row = (label, hint, value, options, key) => make('div', { cls: 'rule' }, make('div', {}, make('b', { text: label }), hint && make('small', { text: hint })),
+make('div', { cls: 'seg', role: 'group', 'aria-label': label }, ...options.map(([v, text]) => make('button', { text, 'aria-pressed': String(v === value), click: () => { choose({ [key]: v }); rulesSheet(); } }))));
+const counts = (list) => list.map((v) => [v, v ? t('howMany', { n: v }) : t('none')]);
+sheet(t('rulesTitle'),
+s.n > 1 && row(t('firstBall'), null, s.first, [['yellow', t('yellow')], ['white', t('white')]], 'first'),
+s.d === THREE && locale.bankTwo !== false && row(t('bankShot'), null, s.bank, [[1, t('points', { n: 1 })], [2, t('points', { n: 2 })]], 'bank'),
+canEqualize(s) && row(t('equal'), t('equalHint'), s.equal, [[false, t('off')], [true, t('on')]], 'equal'),
+s.d === FOUR && row(t('finishTitle', { what: t('finishCushion') }), t('finishHint'), s.cushion, counts([0, 1, 2, 3]), 'cushion'),
+s.d === FOUR && row(t('finishTitle', { what: t('finishBank') }), null, s.finishBank, counts([0, 1, 2]), 'finishBank'),
+make('p', { cls: 'hint' }, t('privacy')),
+make('p', { cls: 'links' }, links.about && make('a', { href: links.about, target: '_blank', rel: 'noopener', text: t('about') }), links.privacy && make('a', { href: links.privacy, target: '_blank', rel: 'noopener', text: t('privacyLink') })),
+links.languages && make('p', { cls: 'links other' }, ...links.languages.map(([lang, name, href]) => make('a', { href, lang, hreflang: lang, text: name }))));
+}
+function endSheet() {
+sheet(t('endTitle'), make('div', { cls: 'stack' },
+make('button', { cls: 'go', text: t('endNow'), click: () => { closeSheet(); act(EVENT.STOP); } }),
+make('button', { cls: 'plain', text: t('endDrop'), click: () => { closeSheet(); newGame(); } }),
+make('button', { cls: 'plain', text: t('endBack'), click: closeSheet })));
+}
+function askResume() {
+const d = R.discipline;
+veil.dataset.must = '1';
+const done = (then) => () => { delete veil.dataset.must; closeSheet(); then?.(); };
+sheet(t('resumeTitle'),
+make('p', { cls: 'was', text: `${t(d === FOUR ? 'fourBall' : 'threeCushion')} · ${R.players.map((p) => `${p.name} ${boardUnits(p.score, d)}`).join(' : ')}` }),
+make('div', { cls: 'stack' }, make('button', { cls: 'go', text: t('resumeYes'), click: done() }), make('button', { cls: 'plain', text: t('resumeNo'), click: done(newGame) })));
+$('sheet').querySelector('.x').hidden = true;
+}
+const told = new Set();
+const notes = [];
+let noteTimer = 0;
+function tell(key, ms = 9000) {
+if (told.has(key)) return;
+told.add(key);
+notes.push([key, ms]);
+if (notes.length === 1) showNote();
+else if (notes[0][0] === 'resumed') closeNote();
+}
+function closeNote() {
+clearTimeout(noteTimer);
+notes.shift();
+$('note').hidden = true;
+if (notes.length) showNote();
+}
+function showNote() {
+const [key, ms] = notes[0];
+const out = key === 'mayDim' ? outsideLink() : null;
+const door = out && make('a', { href: out, text: t('openOutside'), click: (e) => { e.currentTarget.href = outsideLink(); } });
+$('note').replaceChildren(...[make('span', { text: t(key) }), door, make('button', { cls: 'x', 'aria-label': t('close'), click: closeNote }, icon('i-x'))].filter(Boolean));
+$('note').hidden = false;
+noteTimer = setTimeout(closeNote, ms);
+}
+function outsideLink() {
+if (window.top !== window.self) return null;
+const ua = navigator.userAgent;
+const url = `${location.origin}${location.pathname}${location.search}#k=${packState(S.settings, S.game)}`;
+if (/KAKAOTALK/i.test(ua)) return `kakaotalk://web/openExternal?url=${encodeURIComponent(url)}`;
+if (/Android/i.test(ua) && /NAVER\(inapp|; wv\)|Line\/|Instagram|FBAN|FBAV|BAND\//i.test(ua)) {
+return `intent://${url.replace(/^https?:\/\//, '')}#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end`;
+}
+return null;
+}
+if (locale.fourBall) {
+$('three').addEventListener('click', () => choose({ d: THREE }));
+$('four').addEventListener('click', () => choose({ d: FOUR }));
+} else {
+$('four').remove();
+$('three').replaceWith(make('span', { id: 'three', text: t('threeCushion') }));
+}
+$('kinds').classList.toggle('one', !locale.fourBall);
+$('fewer').addEventListener('click', () => choose({ n: S.settings.n - 1 }));
+$('morePeople').addEventListener('click', () => choose({ n: S.settings.n + 1 }));
+$('rules').addEventListener('click', rulesSheet);
+$('pass').addEventListener('click', () => act(EVENT.MISS));
+$('undo').addEventListener('click', undo);
+$('end').addEventListener('click', endSheet);
+$('overUndo').addEventListener('click', () => { if (Date.now() >= quietUntil) undo(); });
+$('next').addEventListener('click', () => { if (Date.now() >= quietUntil) newGame(); });
+const root = document.documentElement;
+if (document.fullscreenEnabled && root.requestFullscreen) {
+$('bigger').hidden = false;
+$('bigger').addEventListener('click', () => (document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen()).catch(() => {}));
+}
+let sizeTimer = 0;
+const resized = () => { draw(); clearTimeout(sizeTimer); sizeTimer = setTimeout(draw, 250); };
+window.addEventListener('resize', resized);
+window.addEventListener('orientationchange', resized);
+window.visualViewport?.addEventListener('resize', () => { if (veil.hidden) resized(); });
+const follow = () => {
+const data = read();
+if (!data || (Number(data.rev) || 0) <= S.rev || !readGame(data.game)) return;
+adopt(data);
+draw();
+};
+window.addEventListener('storage', (e) => { if (e.key === KEY) follow(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') follow(); });
+window.addEventListener('pageshow', (e) => { if (e.persisted) { follow(); draw(); } });
+const carried = /^#k=([\w-]+)$/.exec(location.hash)?.[1];
+adopt(read());
+const moved = carried && unpackState(carried, { ...locale, nameOf });
+if (carried) history.replaceState(null, '', location.pathname + location.search);
+if (moved && (isFresh(S.game) || lastAt(moved.game) >= lastAt(S.game))) Object.assign(S, moved);
+const plan = openPlan(S.game);
+if (plan === 'fresh') {
+if (!isFresh(S.game)) { S.last = null; S.game = makeGame(S.settings, { nameOf }); }
+const q = readQuery(location.search);
+if (location.search !== S.q || !S.rev) {
+S.settings = cleanSettings({ ...S.settings, ...(q.d && { d: q.d }), ...(q.n && { n: q.n }) }, locale);
+S.game = makeGame(S.settings, { nameOf });
+}
+}
+S.q = location.search;
+save();
+app.hidden = false;
+draw();
+if (plan === 'resume') tell('resumed', 3500);
+if (plan === 'ask') askResume();
+if (plan !== 'result') awake.start();
+}
+startBoard({"locale":{"lang":"en","fourBall":false,"bankTwo":false,"nameMax":20,"decimal":".","ranks":["1st","2nd","3rd","4th","5th"],"text":{"countUnit":"{{value}}","player":"Player {{n}}","threeCushion":"3-Cushion","fourBall":"4-Ball","kinds":"Game type","people":"{{n}}","peopleLess":"Fewer players","peopleMore":"More players","rules":"Rules","target":"Target","suji":"Target","targetSet":"{{word}} {{value}}","targetOf":"Change {{word}} for {{name}}","nameOf":"Enter a name for {{name}}","average":"AVG","highrun":"HR","inning":"Innings","inningUnit":"inn.","clock":"Time","remaining":"Remaining","remainingBrief":"Left","run":"Current run {{points}}","runBrief":"Run {{points}}","passTurn":"End turn","undo":"Undo","end":"Finish","bank":"Bank +{{points}}","finishCushion":"3-cushion","finishBank":"Bank shot","finishLeft":"Finish {{detail}}","finishBrief":"Finish","reached":"Target reached","bigger":"Full screen","tipScore":"Tap here to score 1","tipScoreBrief":"Tap to score","tipPass":"Missed? Tap here","tipPassBrief":"Missed? Tap","tipPassSolo":"Missed? Tap “End turn”","sayScore":"{{name}} scores, now {{score}}","sayPass":"End turn, {{name}} {{score}}","sayTurn":"{{name}} to play, score {{score}}, inning {{inning}}","sayMinus":"Take 1 off {{name}}’s score","sayPlus":"Add 1 to {{name}}’s score","close":"Close","ok":"OK","nameTitle":"Name","nameHint":"Up to 20 characters","targetHint":"Pick one and it moves on to the next player","less":"Less","more":"More","rulesTitle":"Rules","firstBall":"Breaker’s cue ball","yellow":"Yellow","white":"White","bankShot":"Bank shot value","points":"{{n}} pt","equal":"Equalizing inning","equalHint":"The second player gets the same number of innings","off":"Off","on":"On","finishTitle":"Finish {{what}}","finishHint":"Required after reaching the target score","none":"None","howMany":"{{n}}","privacy":"Scores and names stay in this browser. Nothing is sent anywhere.","privacyLink":"Privacy policy","about":"About Everboard","endTitle":"Finish this game?","endNow":"Finish here","endDrop":"Discard it, then start new","endBack":"Keep playing","resumeTitle":"A game is still in progress","resumeYes":"Resume it","resumeNo":"Start a new game","resumed":"Your game is back where you left it","noSave":"This browser cannot save the score. Reloading the page will erase it.","mayDim":"In this browser the screen may turn off while you play.","openOutside":"Open in another browser","over":"Game over","draw":"Draw","reasonTarget":"Target reached","reasonAllFinished":"All finished","reasonStopped":"Stopped early","innings":"{{n}} inn.","minutes":"{{n}} min","rank":"{{n}}.","score":"Points","next":"Next game","offer":"This game stays only in this browser, and only for a while. The Everboard app keeps every game and works out your average.","offerButton":"See the app","offerQuiet":"Everboard app","keepButton":"Save this game in the app","keepAsk":"Which table did you play on? Pick one to open the Everboard app.","keepHint":"This opens the Everboard app with your game.","keepLarge":"Match table · 2.84 m","keepMedium":"Small table · 2.54 m","keepOpen":"Open the app","keepStore":"I don’t have the app yet","keepFail":"This browser cannot hand the game over to the app.","markCushion":"C","markBank":"B","tooOld":"The scoreboard cannot open in this browser. Please use Chrome or Safari.","noScript":"Turn on JavaScript in your browser to use the scoreboard."}},"links":{"go":null,"about":"https://lds77.github.io/billiards/everboard/en/","privacy":"https://lds77.github.io/billiards/everboard/en/privacy.html","languages":[["ko","한국어","https://lds77.github.io/billiards/everboard/board.html"],["tr","Türkçe","https://lds77.github.io/billiards/everboard/tr/board.html"],["es","Español","https://lds77.github.io/billiards/everboard/es/board.html"],["vi","Tiếng Việt","https://lds77.github.io/billiards/everboard/vi/board.html"],["nl","Nederlands","https://lds77.github.io/billiards/everboard/nl/board.html"],["de","Deutsch","https://lds77.github.io/billiards/everboard/de/board.html"],["fr","Français","https://lds77.github.io/billiards/everboard/fr/board.html"]]}});
+})();
+</script>
+<script>
+if (document.getElementById('app').hidden) document.getElementById('old').hidden = false;
+</script>
+</body>
+</html>

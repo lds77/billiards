@@ -290,7 +290,7 @@
       end: { stopped: '중단', timeLimit: '시간 제한', inningLimit: '이닝 제한', shootout: '승부치기' },
       endAmount: { timeLimit: '{n}분 제한', inningLimit: '{n}이닝 제한', shootout: '승부치기 {n}라운드' },
       rank: '{n}위', draw: '무승부', suji: '수지 {n}', count: '{n}개',
-      score: '점수', innings: '이닝', average: '에버리지', highrun: '하이런', grid: '이닝별 점수',
+      point: '.', score: '점수', innings: '이닝', average: '에버리지', highrun: '하이런', grid: '이닝별 점수',
       finish: '알다마를 {a}이닝에 채웠고, 마무리까지 {b}이닝 썼습니다', cushion: '쿠{n}', bankShot: '뱅{n}',
       noView: '점수는 에버보드에 담으면 보입니다.',
       keepTitle: '내 기록으로 담기', keepBody: '에버보드에 담으면 이 결과가 내 에버리지와 상대 전적에 들어갑니다. 회원가입은 없습니다.',
@@ -320,8 +320,8 @@
       end: { stopped: 'Stopped early', timeLimit: 'Time limit', inningLimit: 'Inning limit', shootout: 'Shootout' },
       endAmount: { timeLimit: '{n}-minute limit', inningLimit: '{n}-inning limit', shootout: 'Shootout round {n}' },
       rank: '#{n}', draw: 'Draw', suji: 'Target {n}', count: '{n}',
-      score: 'Score', innings: 'Innings', average: 'Average', highrun: 'High run', grid: 'Score by inning',
-      finish: 'Reached the target in {a} innings and finished in {b}', cushion: 'C{n}', bankShot: 'B{n}',
+      point: '.', score: 'Score', innings: 'Innings', average: 'Average', highrun: 'High run', grid: 'Score by inning',
+      finish: 'Reached the target in {a} {a|inning|innings} and finished in {b}', cushion: 'C{n}', bankShot: 'B{n}',
       noView: 'Save it to Everboard to see the scores.',
       keepTitle: 'Keep it in your own record', keepBody: 'Save it to Everboard and this result counts toward your average and head-to-head record. No sign-up.',
       get: '1. Get Everboard', getSub: 'Skip this if you already have it', put: '2. Save to Everboard', putSub: 'The app opens with this result',
@@ -343,9 +343,205 @@
         old: 'This browser can’t open the result. Scan the QR again with Safari or Chrome.',
       },
     },
+    tr: {
+      brand: 'Everboard', title: 'Maç sonucu', loading: 'Sonuç yükleniyor', from: 'Gönderen: {name}', gamesCount: '{n} maç',
+      discipline: { '3c': '3 Bant', '4b': '4 Top', straight: 'Serbest', balkline: 'Kadro', '1c': 'Tek Bant' },
+      table: { large: '2,84 m', medium: '2,54 m' }, bank: 'brikol {n} sayı', double: 'Eşli', side: 'Takım {side}', solo: 'Tek başına antrenman',
+      end: { stopped: 'Erken bitirildi', timeLimit: 'Süre sınırı', inningLimit: 'Istaka sınırı', shootout: 'Penaltı atışları' },
+      endAmount: { timeLimit: 'En fazla {n} dk', inningLimit: 'En fazla {n} ıstaka', shootout: 'Penaltı atışları {n}. tur' },
+      rank: '{n}.', draw: 'Berabere', suji: 'Hedef {n}', count: '{n}',
+      point: ',', score: 'Sayı', innings: 'Istaka', average: 'Ortalama', highrun: 'En yüksek seri', grid: 'Istaka ıstaka sayılar',
+      finish: 'Hedefe {a} ıstakada ulaşıldı, bitiriş vuruşlarıyla toplam {b} ıstaka sürdü', cushion: 'Ü{n}', bankShot: 'B{n}',
+      noView: 'Sayıları görmek için sonucu Everboard’a kaydedin.',
+      keepTitle: 'Kendi kaydınıza ekleyin', keepBody: 'Everboard’a kaydederseniz bu sonuç ortalamanıza ve rakiplerinize karşı sonuçlarınıza eklenir. Üyelik gerekmez.',
+      get: '1. Everboard’u indirin', getSub: 'Telefonunuzda varsa bu adımı atlayın', put: '2. Everboard’a kaydedin', putSub: 'Uygulama bu sonuçla açılır',
+      keepHint: 'Uygulamayı indirdikten sonra bu sayfaya dönüp 2. adıma dokunun. Uygulama sonuç olmadan açılırsa Everboard’u mağazadan güncelleyip yeniden dokunun.',
+      tooLong: 'Buradan kaydetmek için çok fazla maç var. Everboard’da Kayıtlar → “İçe aktar” → “QR tara” yolunu izleyip gönderen telefondaki kodu tarayın.',
+      pc: 'Everboard’a kaydetmek için QR kodunu telefonunuzla tarayın.',
+      privacy: 'Bu sonuç gönderenin telefonunda şifrelendi ve anahtarı yalnızca bu bağlantıda. Everboard’un geliştiricisi bile göremez. Gönderen QR kodunu kapatınca veya 30 dakika geçince yeniden açılamaz.',
+      about: 'Everboard hakkında', policy: 'Gizlilik politikası', retry: 'Tekrar dene',
+      error: {
+        none: 'Lütfen gönderen telefondaki QR kodunu yeniden tarayın. Bağlantıda sonucu açan kısım eksik.',
+        offline: 'İnternet bağlantısı yok. Bağlantınızı kontrol edip tekrar deneyin.',
+        quota: 'Şu anda çok fazla kişi kullanıyor. Biraz sonra tekrar deneyin veya gönderenden dosya olarak göndermesini isteyin.',
+        gone: 'Gönderen QR kodunu kapattığı için artık açılamıyor. Kodu yeniden göstermesini isteyin.',
+        expired: 'Bu sonucun süresi doldu veya şu anda açılamıyor. Gönderenden yeni bir QR kodu oluşturmasını isteyin.',
+        tooNew: 'Bu sonuç Everboard’un daha yeni bir sürümünden gönderilmiş. Sayfayı yenileyin. Yine olmazsa Everboard’u güncelleyip uygulamada alın.',
+        tooBig: 'Bu kayıt burada açılamayacak kadar büyük. Gönderenden dosya olarak göndermesini isteyin.',
+        broken: 'Sonuç açılamadı. Gönderen telefondaki QR kodunu yeniden tarayın.',
+        server: 'Sonuç alınamadı. Biraz sonra tekrar deneyin.',
+        old: 'Bu tarayıcı sonucu açamıyor. QR kodunu Safari veya Chrome ile yeniden tarayın.',
+      },
+    },
+    es: {
+      brand: 'Everboard', title: 'Resultado de la partida', loading: 'Cargando el resultado', from: 'Enviado por {name}', gamesCount: '{n} partidas',
+      discipline: { '3c': '3 bandas', '4b': '4 bolas', straight: 'Libre', balkline: 'Cuadro', '1c': 'Banda' },
+      table: { large: '2.84 m', medium: '2.54 m' }, bank: 'bricol {n} {n|pt|pts}', double: 'Parejas', side: 'Equipo {side}', solo: 'Práctica en solitario',
+      end: { stopped: 'Interrumpida', timeLimit: 'Límite de tiempo', inningLimit: 'Límite de entradas', shootout: 'Desempate' },
+      endAmount: { timeLimit: 'Máximo {n} min', inningLimit: 'Máximo {n} entradas', shootout: 'Desempate, ronda {n}' },
+      rank: '{n}.º', draw: 'Empate', suji: 'Distancia {n}', count: '{n}',
+      point: '.', score: 'Puntos', innings: 'Entradas', average: 'Promedio', highrun: 'Serie mayor', grid: 'Puntos por entrada',
+      finish: 'Llegó a la distancia en {a} {a|entrada|entradas} y terminó en {b}', cushion: 'T{n}', bankShot: 'B{n}',
+      noView: 'Guárdalo en Everboard para ver los puntos.',
+      keepTitle: 'Guárdalo en tu historial', keepBody: 'Si lo guardas en Everboard, este resultado cuenta para tu promedio y tu cara a cara. Sin registrarte.',
+      get: '1. Descarga Everboard', getSub: 'Si ya lo tienes, salta este paso', put: '2. Guárdalo en Everboard', putSub: 'La app se abre con este resultado',
+      keepHint: 'Después de instalarla, vuelve a esta página y toca el 2. Si la app se abre sin el resultado, actualiza Everboard en la tienda y vuelve a tocar.',
+      tooLong: 'Hay demasiadas partidas para guardarlas desde aquí. En Everboard, abre Historial → “Recibir” → “Escanear QR” y apunta al teléfono que envía.',
+      pc: 'Escanea el QR con tu teléfono para guardarlo en Everboard.',
+      privacy: 'Este resultado se cifró en el teléfono de quien lo envió y la clave solo está en este enlace. Ni siquiera el desarrollador de Everboard puede verlo. Cuando esa persona cierra el QR o pasan 30 minutos, ya no se puede volver a abrir.',
+      about: 'Sobre Everboard', policy: 'Política de privacidad', retry: 'Reintentar',
+      error: {
+        none: 'Vuelve a escanear el QR del teléfono que envía. A este enlace le falta la parte que abre el resultado.',
+        offline: 'Sin conexión a internet. Revisa tu conexión e inténtalo de nuevo.',
+        quota: 'Ahora mismo hay demasiada gente usándolo. Inténtalo más tarde o pide que te lo envíen como archivo.',
+        gone: 'Quien lo envió cerró el QR y ya no se puede abrir. Pídele que lo muestre otra vez.',
+        expired: 'Este resultado caducó o no se puede abrir ahora. Pide que creen un QR nuevo.',
+        tooNew: 'Este resultado se envió desde una versión más nueva de Everboard. Recarga la página y, si no funciona, actualiza Everboard y recíbelo en la app.',
+        tooBig: 'Son demasiadas partidas para abrirlas aquí. Pide que te las envíen como archivo.',
+        broken: 'No se pudo abrir el resultado. Vuelve a escanear el QR del teléfono que envía.',
+        server: 'No se pudo cargar el resultado. Inténtalo de nuevo en un momento.',
+        old: 'Este navegador no puede abrir el resultado. Escanea el QR otra vez con Safari o Chrome.',
+      },
+    },
+    vi: {
+      brand: 'Everboard', title: 'Kết quả trận đấu', loading: 'Đang tải kết quả', from: 'Người gửi: {name}', gamesCount: '{n} trận',
+      discipline: { '3c': '3 băng', '4b': '4 bi', straight: 'Phăng', balkline: 'Khung', '1c': '1 băng' },
+      table: { large: '2,84 m', medium: '2,54 m' }, bank: 'A băng {n} điểm', double: 'Đánh đôi', side: 'Đội {side}', solo: 'Tập một mình',
+      end: { stopped: 'Dừng sớm', timeLimit: 'Giới hạn thời gian', inningLimit: 'Giới hạn lượt cơ', shootout: 'Luân lưu' },
+      endAmount: { timeLimit: 'Tối đa {n} phút', inningLimit: 'Tối đa {n} lượt cơ', shootout: 'Luân lưu vòng {n}' },
+      rank: 'Hạng {n}', draw: 'Hòa', suji: 'Chạm {n}', count: '{n}',
+      point: ',', score: 'Điểm', innings: 'Lượt cơ', average: 'Trung bình', highrun: 'Series cao nhất', grid: 'Điểm từng lượt cơ',
+      finish: 'Đạt mục tiêu sau {a} lượt cơ, tính cả cú kết thúc là {b} lượt cơ', cushion: 'B{n}', bankShot: 'A{n}',
+      noView: 'Hãy lưu vào Everboard để xem điểm.',
+      keepTitle: 'Lưu vào lịch sử của bạn', keepBody: 'Lưu vào Everboard thì kết quả này được tính vào trung bình và thành tích đối đầu của bạn. Không cần đăng ký.',
+      get: '1. Tải Everboard', getSub: 'Đã có thì bỏ qua bước này', put: '2. Lưu vào Everboard', putSub: 'Ứng dụng mở ra cùng kết quả này',
+      keepHint: 'Cài xong, hãy quay lại trang này và chạm bước 2. Nếu ứng dụng mở ra mà không có kết quả, hãy cập nhật Everboard trên cửa hàng rồi chạm lại.',
+      tooLong: 'Có quá nhiều trận để lưu từ đây. Trong Everboard, mở Lịch sử → “Nhận” → “Quét QR” rồi quét mã trên điện thoại gửi.',
+      pc: 'Quét mã QR bằng điện thoại để lưu vào Everboard.',
+      privacy: 'Kết quả này được mã hóa trên điện thoại của người gửi và chìa khóa chỉ nằm trong liên kết này. Ngay cả nhà phát triển Everboard cũng không xem được. Khi người gửi đóng mã QR hoặc sau 30 phút, kết quả không mở lại được nữa.',
+      about: 'Về Everboard', policy: 'Chính sách quyền riêng tư', retry: 'Thử lại',
+      error: {
+        none: 'Hãy quét lại mã QR trên điện thoại gửi. Liên kết này thiếu phần để mở kết quả.',
+        offline: 'Không có kết nối internet. Hãy kiểm tra kết nối rồi thử lại.',
+        quota: 'Hiện có quá nhiều người đang dùng. Hãy thử lại sau, hoặc nhờ người gửi gửi bằng tệp.',
+        gone: 'Người gửi đã đóng mã QR nên không mở được nữa. Hãy nhờ họ mở lại mã.',
+        expired: 'Kết quả này đã hết hạn hoặc hiện không mở được. Hãy nhờ người gửi tạo mã QR mới.',
+        tooNew: 'Kết quả này được gửi từ phiên bản Everboard mới hơn. Hãy tải lại trang, nếu vẫn không được thì cập nhật Everboard rồi nhận trong ứng dụng.',
+        tooBig: 'Dữ liệu quá lớn để mở ở đây. Hãy nhờ người gửi gửi bằng tệp.',
+        broken: 'Không mở được kết quả. Hãy quét lại mã QR trên điện thoại gửi.',
+        server: 'Không tải được kết quả. Hãy thử lại sau ít phút.',
+        old: 'Trình duyệt này không mở được kết quả. Hãy quét lại mã QR bằng Safari hoặc Chrome.',
+      },
+    },
+    nl: {
+      brand: 'Everboard', title: 'Uitslag', loading: 'Uitslag wordt geladen', from: 'Van {name}', gamesCount: '{n} partijen',
+      discipline: { '3c': 'Driebanden', '4b': '4-bal', straight: 'Libre', balkline: 'Kader', '1c': 'Bandstoten' },
+      table: { large: 'Groot', medium: 'Klein' }, bank: 'losse band {n}', double: 'Dubbel', side: 'Team {side}', solo: 'Alleen oefenen',
+      end: { stopped: 'Eerder gestopt', timeLimit: 'Tijdslimiet', inningLimit: 'Beurtenlimiet', shootout: 'Penalty’s' },
+      endAmount: { timeLimit: 'Maximaal {n} min', inningLimit: 'Maximaal {n} beurten', shootout: 'Penalty’s, ronde {n}' },
+      rank: '{n}e', draw: 'Remise', suji: 'Te maken {n}', count: '{n}',
+      point: ',', score: 'Car.', innings: 'Beurten', average: 'Moyenne', highrun: 'Hoogste serie', grid: 'Caramboles per beurt',
+      finish: 'Alles gemaakt in {a} {a|beurt|beurten}, klaar in {b}', cushion: 'D{n}', bankShot: 'L{n}',
+      noView: 'Bewaar de uitslag in Everboard om de scores te zien.',
+      keepTitle: 'Bij je eigen partijen zetten', keepBody: 'Bewaar je de uitslag in Everboard, dan telt hij mee voor je moyenne en je onderlinge resultaten. Geen account nodig.',
+      get: '1. Everboard downloaden', getSub: 'Sla dit over als je de app al hebt', put: '2. In Everboard bewaren', putSub: 'De app gaat open met deze uitslag',
+      keepHint: 'Kom na het installeren terug naar deze pagina en tik op 2. Opent de app zonder de uitslag, werk Everboard dan bij in de store en tik opnieuw.',
+      tooLong: 'Dit zijn te veel partijen om hier te bewaren. Open in Everboard Partijen → “Ontvangen” → “QR scannen” en richt de camera op de andere telefoon.',
+      pc: 'Scan de QR-code met je telefoon om dit in Everboard te bewaren.',
+      privacy: 'Deze uitslag is op de telefoon van de afzender versleuteld en de sleutel zit alleen in deze link. Ook de ontwikkelaar van Everboard kan hem niet zien. Sluit de afzender de QR-code of zijn er 30 minuten voorbij, dan gaat hij niet meer open.',
+      about: 'Over Everboard', policy: 'Privacybeleid', retry: 'Opnieuw proberen',
+      error: {
+        none: 'Scan de QR-code op de andere telefoon opnieuw. In de link ontbreekt het deel dat de uitslag opent.',
+        offline: 'Geen internetverbinding. Controleer de verbinding en probeer het opnieuw.',
+        quota: 'Er zijn nu te veel mensen tegelijk bezig. Probeer het zo opnieuw of vraag de afzender om een bestand.',
+        gone: 'De afzender heeft de QR-code gesloten, dus deze gaat niet meer open. Vraag om de code opnieuw te tonen.',
+        expired: 'Deze uitslag is verlopen of kan nu niet worden geopend. Vraag de afzender om een nieuwe QR-code.',
+        tooNew: 'Deze uitslag komt uit een nieuwere versie van Everboard. Ververs de pagina. Lukt het dan nog niet, werk Everboard bij en ontvang de uitslag in de app.',
+        tooBig: 'Deze uitslag is te groot om hier te openen. Vraag de afzender om een bestand.',
+        broken: 'De uitslag kon niet worden geopend. Scan de QR-code op de andere telefoon opnieuw.',
+        server: 'De uitslag kon niet worden opgehaald. Probeer het zo opnieuw.',
+        old: 'Deze browser kan de uitslag niet openen. Scan de QR-code opnieuw met Safari of Chrome.',
+      },
+    },
+    de: {
+      brand: 'Everboard', title: 'Ergebnis', loading: 'Ergebnis wird geladen', from: 'Von {name}', gamesCount: '{n} Partien',
+      discipline: { '3c': 'Dreiband', '4b': '4 Kugeln', straight: 'Freie Partie', balkline: 'Cadre', '1c': 'Einband' },
+      table: { large: 'Groß', medium: 'Klein' }, bank: 'Vorbande {n}', double: 'Doppel', side: 'Team {side}', solo: 'Solotraining',
+      end: { stopped: 'Vorzeitig beendet', timeLimit: 'Zeitlimit', inningLimit: 'Aufnahmebegrenzung', shootout: 'Verlängerung' },
+      endAmount: { timeLimit: 'Höchstens {n} Min.', inningLimit: 'Höchstens {n} Aufnahmen', shootout: 'Verlängerung, Runde {n}' },
+      rank: '{n}.', draw: 'Unentschieden', suji: 'Distanz {n}', count: '{n}',
+      point: ',', score: 'Punkte', innings: 'Aufnahmen', average: 'Durchschnitt', highrun: 'Höchstserie', grid: 'Punkte je Aufnahme',
+      finish: 'Distanz erreicht in {a} {a|Aufnahme|Aufnahmen}, fertig in {b}', cushion: 'D{n}', bankShot: 'V{n}',
+      noView: 'Speichere das Ergebnis in Everboard, um die Punkte zu sehen.',
+      keepTitle: 'Zu deinen Partien nehmen', keepBody: 'Speicherst du das Ergebnis in Everboard, zählt es für deinen Durchschnitt und deinen Direktvergleich. Ohne Konto.',
+      get: '1. Everboard laden', getSub: 'Überspringe das, wenn du die App schon hast', put: '2. In Everboard speichern', putSub: 'Die App öffnet sich mit diesem Ergebnis',
+      keepHint: 'Komm nach dem Installieren auf diese Seite zurück und tippe auf 2. Öffnet sich die App ohne das Ergebnis, aktualisiere Everboard im Store und tippe noch einmal.',
+      tooLong: 'Das sind zu viele Partien, um sie hier zu speichern. Öffne in Everboard Partien → „Empfangen“ → „QR scannen“ und richte die Kamera auf das andere Handy.',
+      pc: 'Scanne den QR-Code mit deinem Handy, um das Ergebnis in Everboard zu speichern.',
+      privacy: 'Dieses Ergebnis wurde auf dem Handy des Absenders verschlüsselt, der Schlüssel steckt nur in diesem Link. Auch der Entwickler von Everboard kann es nicht sehen. Schließt der Absender den QR-Code oder sind 30 Minuten um, lässt es sich nicht mehr öffnen.',
+      about: 'Über Everboard', policy: 'Datenschutzerklärung', retry: 'Erneut versuchen',
+      error: {
+        none: 'Scanne den QR-Code auf dem anderen Handy noch einmal. Im Link fehlt der Teil, der das Ergebnis öffnet.',
+        offline: 'Keine Internetverbindung. Prüfe die Verbindung und versuche es noch einmal.',
+        quota: 'Gerade nutzen das zu viele Leute. Versuche es später noch einmal oder bitte den Absender um eine Datei.',
+        gone: 'Der Absender hat den QR-Code geschlossen, deshalb lässt er sich nicht mehr öffnen. Bitte ihn, den Code noch einmal anzuzeigen.',
+        expired: 'Dieses Ergebnis ist abgelaufen oder lässt sich gerade nicht öffnen. Bitte den Absender um einen neuen QR-Code.',
+        tooNew: 'Dieses Ergebnis kommt aus einer neueren Version von Everboard. Lade die Seite neu. Geht es dann noch nicht, aktualisiere Everboard und empfange es in der App.',
+        tooBig: 'Dieses Ergebnis ist zu groß, um es hier zu öffnen. Bitte den Absender um eine Datei.',
+        broken: 'Das Ergebnis konnte nicht geöffnet werden. Scanne den QR-Code auf dem anderen Handy noch einmal.',
+        server: 'Das Ergebnis konnte nicht geladen werden. Versuche es gleich noch einmal.',
+        old: 'Dieser Browser kann das Ergebnis nicht öffnen. Scanne den QR-Code noch einmal mit Safari oder Chrome.',
+      },
+    },
+    fr: {
+      brand: 'Everboard', title: 'Résultat', loading: 'Chargement du résultat', from: 'Envoyé par {name}', gamesCount: '{n} parties',
+      discipline: { '3c': '3 bandes', '4b': '4 billes', straight: 'Partie libre', balkline: 'Cadre', '1c': '1 bande' },
+      table: { large: '3,10 m', medium: '2,80 m' }, bank: 'bricole {n}', double: 'Double', side: 'Équipe {side}', solo: 'Entraînement solo',
+      end: { stopped: 'Arrêtée avant la fin', timeLimit: 'Limite de temps', inningLimit: 'Limite de reprises', shootout: 'Prolongation' },
+      endAmount: { timeLimit: '{n} min maximum', inningLimit: '{n} reprises maximum', shootout: 'Prolongation, manche {n}' },
+      rank: '{n}{n|er|e}', draw: 'Match nul', suji: 'Distance {n}', count: '{n}',
+      point: ',', score: 'Points', innings: 'Reprises', average: 'Moyenne', highrun: 'Meilleure série', grid: 'Points par reprise',
+      finish: 'Distance atteinte en {a} {a|reprise|reprises}, terminée en {b}', cushion: 'T{n}', bankShot: 'B{n}',
+      noView: 'Enregistrez le résultat dans Everboard pour voir les points.',
+      keepTitle: 'L’ajouter à vos parties', keepBody: 'Enregistré dans Everboard, ce résultat compte dans votre moyenne et vos face-à-face. Sans compte.',
+      get: '1. Télécharger Everboard', getSub: 'Passez cette étape si vous l’avez déjà', put: '2. L’enregistrer dans Everboard', putSub: 'L’application s’ouvre avec ce résultat',
+      keepHint: 'Après l’installation, revenez sur cette page et touchez 2. Si l’application s’ouvre sans le résultat, mettez Everboard à jour sur le store et touchez encore.',
+      tooLong: 'Il y a trop de parties pour les enregistrer ici. Dans Everboard, ouvrez Parties → « Recevoir » → « Scanner le QR » et visez l’autre téléphone.',
+      pc: 'Scannez le code QR avec votre téléphone pour l’enregistrer dans Everboard.',
+      privacy: 'Ce résultat a été chiffré sur le téléphone de l’expéditeur et la clé est seulement dans ce lien. Même le développeur d’Everboard ne peut pas le voir. Quand l’expéditeur ferme le code QR ou après 30 minutes, il ne s’ouvre plus.',
+      about: 'À propos d’Everboard', policy: 'Politique de confidentialité', retry: 'Réessayer',
+      error: {
+        none: 'Scannez à nouveau le code QR de l’autre téléphone. Il manque dans le lien la partie qui ouvre le résultat.',
+        offline: 'Pas de connexion internet. Vérifiez la connexion et réessayez.',
+        quota: 'Trop de personnes l’utilisent en ce moment. Réessayez dans un instant ou demandez un fichier à l’expéditeur.',
+        gone: 'L’expéditeur a fermé le code QR, il ne s’ouvre donc plus. Demandez-lui de l’afficher à nouveau.',
+        expired: 'Ce résultat a expiré ou ne peut pas s’ouvrir maintenant. Demandez un nouveau code QR à l’expéditeur.',
+        tooNew: 'Ce résultat vient d’une version plus récente d’Everboard. Rechargez la page. Si cela ne suffit pas, mettez Everboard à jour et recevez-le dans l’application.',
+        tooBig: 'Ce résultat est trop gros pour s’ouvrir ici. Demandez un fichier à l’expéditeur.',
+        broken: 'Impossible d’ouvrir le résultat. Scannez à nouveau le code QR de l’autre téléphone.',
+        server: 'Impossible de récupérer le résultat. Réessayez dans un instant.',
+        old: 'Ce navigateur ne peut pas ouvrir le résultat. Scannez à nouveau le code QR avec Safari ou Chrome.',
+      },
+    },
   };
-  const fill = (text, values = {}) => String(text).replace(/\{(\w+)\}/g, (m, k) => (values[k] ?? m));
-  const languageOf = (list) => ([].concat(list ?? []).find(Boolean) ?? 'ko').toLowerCase().startsWith('ko') ? 'ko' : 'en';
+  /** 「{n}」을 채운다. 「{n|하나일 때|여럿일 때}」는 수에 맞는 말을 고른다 — 앱의 {{n|pt|pts}}와 같다. */
+  const fill = (text, values = {}) => String(text).replace(/\{(\w+)(?:\|([^|}]*)\|([^}]*))?\}/g,
+    (m, k, one, many) => (values[k] == null ? m : one === undefined ? values[k] : Number(values[k]) === 1 ? one : many));
+  /** 폰이 고른 말의 차례대로 본다. 우리가 가진 첫 말을 쓰고, 하나도 없으면 영어다. 브라우저가 아무 말도 안 하면 한국어(지금까지와 같다) */
+  const languageOf = (list) => {
+    const wanted = [].concat(list ?? []).filter(Boolean).map((l) => String(l).toLowerCase().split(/[-_]/)[0]);
+    // Object.hasOwn은 iOS 15.3까지와 크롬 92까지에 없다 — 첫 줄에서 멈춰 빈 화면이 된다
+    return wanted.length ? wanted.find((l) => Object.prototype.hasOwnProperty.call(WORDS, l)) ?? 'en' : 'ko';
+  };
+
+  /** 꼬리말의 「에버보드 알아보기」가 갈 곳. 그 말의 첫 화면이 공개돼 있으면(homes) 거기, 아니면 영어 안내, 그것도 없으면 한국어 첫 화면. */
+  /** 「2026-12-19」를 그 나라 순서로 — 「19. Dez. 2026」. 한국어는 그대로다. 앱의 dateText와 같은 뜻(2026-12-26). */
+  const dateOf = (date, language) => {
+    const [y, m, d] = String(date ?? '').split('-').map(Number);
+    if (language === 'ko' || !(y && m && d)) return String(date ?? '');
+    try { return new Intl.DateTimeFormat(language === 'en' ? 'en-GB' : language, { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(y, m - 1, d)); } catch { return date; }
+  };
+  const homeOf = (language, { homes = '', homeEn, homeKo }) => (homes.split(' ').includes(language) ? `${homeKo}${language}/` : (language !== 'ko' && homeEn) || homeKo);
 
   /** 판의 조건 한 줄 — 공유 이미지(GameShareCard)의 머리와 같은 차례다. */
   function gameLine(game, w) {
@@ -360,16 +556,31 @@
 
   globalThis.EverboardResult = {
     VIEW_VERSION, LINK_MAX, TEXT_MAX, WORDS, PageError,
-    readCode, fromBase64, toBase64Url, inflate, failureOf, docUrl, unseal, fetchPacked, readShare, appLink, deviceOf, languageOf, fill, gameLine,
+    readCode, fromBase64, toBase64Url, inflate, failureOf, docUrl, unseal, fetchPacked, readShare, appLink, deviceOf, languageOf, dateOf, homeOf, fill, gameLine,
   };
   if (typeof document === 'undefined') return;
 
   // ─────────────────── 화면 ───────────────────
 
+  // 그리기도 전에 멈추면 빈 화면으로 남는다. 옛 브라우저에도 있는 것만 써서 까닭을 말한다.
+  try { paint(); } catch {
+    const box = document.getElementById('result');
+    box.textContent = (WORDS[String(navigator.language || 'ko').slice(0, 2).toLowerCase()] || WORDS.en).error.old;
+    box.setAttribute('aria-busy', 'false');
+  }
+
+  function paint() {
   const lang = languageOf(navigator.languages?.length ? navigator.languages : navigator.language);
   const w = WORDS[lang];
   document.documentElement.lang = lang;
-  const { project, store, home, policy } = document.body.dataset;
+  document.title = `${w.title} — ${w.brand}`;
+  // 쪽(r.html)과 이 파일은 따로 캐시돼 하나만 새것일 수 있다 — 이름을 바꾸기 전의 것(data-home · data-policy)도 읽는다.
+  const data = document.body.dataset;
+  const { project, store, policyEn } = data;
+  const policyKo = data.policyKo ?? data.policy;
+  // 영어 방침은 공개된 뒤에만 실려 온다(site.config의 english). 그 전에는 한국어 쪽으로 간다.
+  const home = homeOf(lang, { ...data, homeKo: data.homeKo ?? data.home });
+  const policy = (lang !== 'ko' && policyEn) || policyKo;
   const main = document.getElementById('result');
   const device = deviceOf(navigator);
 
@@ -419,14 +630,14 @@
         rank != null ? el('span', 'rank', fill(w.rank, { n: rank })) : null),
       el('div', 'stats', null,
         stat(w.score, `${player.score} / ${player.target}`), stat(w.innings, String(player.innings)),
-        stat(w.average, count(player.average)), stat(w.highrun, count(player.highrun))),
+        stat(w.average, count(String(player.average ?? '').replace('.', w.point))), stat(w.highrun, count(player.highrun))),
       player.total !== player.innings ? el('p', 'small', fill(w.finish, { a: player.innings, b: player.total })) : null,
       player.scores?.length ? grid(player) : null);
   }
 
   function gameCard(game) {
     return el('article', 'game', null,
-      el('div', 'game-head', null, el('h2', '', gameLine(game, w)), el('time', '', game.date)),
+      el('div', 'game-head', null, el('h2', '', gameLine(game, w)), el('time', '', dateOf(game.date, lang))),
       ...game.teams.flatMap((team) => [
         team.side ? el('div', 'team', null, el('b', '', fill(w.side, { side: team.side })),
           el('span', '', `${team.score} / ${team.target}`),
@@ -501,4 +712,5 @@
   // 같은 창에서 다른 QR을 열면 # 뒤만 바뀐다 — 그때 다시 읽는다.
   window.addEventListener('hashchange', load);
   load();
+  }
 })();

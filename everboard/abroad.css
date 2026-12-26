@@ -1,0 +1,38 @@
+/* 다른 나라 말의 첫 화면에만 쓰는 모양 (2026-12-26). style.css 다음에 읽는다. 한국어 쪽은 건드리지 않는다. */
+body{letter-spacing:0;word-break:normal;overflow-wrap:break-word;font-family:Inter,"Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,sans-serif}
+h1,h2,h3,.brand{letter-spacing:-.02em}
+h1{font-size:clamp(34px,4vw,58px)}
+.download h2{font-size:clamp(26px,3vw,38px)}
+.abroad-nav{display:flex;align-items:center;gap:22px;font-size:15px;font-weight:650}
+.abroad-nav a{padding:12px 0}
+.abroad-nav a:hover{color:#287d57}
+.hero-foot,.hero-soon{font-size:15px;line-height:1.6}
+.hero-soon{margin-top:10px;color:#526358}
+.quiet-line{border:1px solid #9fb3a2;color:var(--green)}
+html[data-os=ios] .only-android,html[data-os=android] .only-ios{display:none}
+.board-picture{aspect-ratio:auto;padding:26px 22px}
+.board-picture img{width:100%;border-radius:12px}
+.board-picture:hover img{outline:3px solid #dfe99b}
+.keep{align-items:start}
+.keep img{aspect-ratio:auto;object-fit:contain}
+.average{display:grid;grid-template-columns:.85fr 1fr;gap:64px;align-items:start}
+.average .calc{margin-bottom:0}
+.calc-fields.two{grid-template-columns:1fr 1fr}
+.calc-result{margin-top:22px;font-weight:650}
+.answers h3{font-size:20px;line-height:1.45}
+.answers h3+p{margin-top:8px;color:#526358;font-size:17px}
+.answers p+h3{margin-top:30px}
+.details-lead{max-width:860px;margin:0 0 40px}
+.details{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.details article{background:var(--paper);border:1px solid #d5dccd;border-radius:16px;padding:28px 26px}
+.details ul{margin:16px 0 0;padding-left:20px;font-size:16px;line-height:1.6;color:#465a4d}
+.details li+li{margin-top:9px}
+.details .free{background:var(--deep);border-color:var(--deep);color:#e8efe4;font-size:16px;line-height:1.75}
+summary{font-size:18px}
+details p{font-size:16px}
+.footer-links{font-size:15px;gap:10px 24px}
+.footer-links a{padding:6px 0}
+@media(max-width:1100px){.average{grid-template-columns:1fr;gap:44px}.details{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.details{grid-template-columns:1fr;gap:14px}.details article{padding:22px 20px}.footer-top{flex-direction:column;align-items:flex-start}.abroad-nav{gap:16px;font-size:14px}}
+/* 폰에서는 머리줄에 말 이름만 — 「Ouvrir le tableau de score」는 앱 이름과 한 줄에 못 선다. 바로 아래에 같은 단추가 있다 */
+@media(max-width:480px){.board-picture{padding:14px 12px}.calc-fields label:first-child{grid-column:auto}.abroad-nav a:first-child{display:none}.hero .actions{gap:10px}}
