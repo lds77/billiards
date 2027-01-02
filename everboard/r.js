@@ -315,7 +315,7 @@
     },
     en: {
       brand: 'Everboard', title: 'Game result', loading: 'Loading the result', from: 'Result sent by {name}', gamesCount: '{n} games',
-      discipline: { '3c': '3-Cushion', '4b': '4-Ball', straight: 'Straight Rail', balkline: 'Balkline', '1c': 'One-Cushion' },
+      discipline: { '3c': '3-Cushion', '4b': '4-Ball', straight: 'Libre', balkline: 'Balkline', '1c': '1-Cushion' },
       table: { large: '2.84 m', medium: 'Small' }, bank: '{n}-pt bank', double: 'Doubles', side: 'Team {side}', solo: 'Solo practice',
       end: { stopped: 'Stopped early', timeLimit: 'Time limit', inningLimit: 'Inning limit', shootout: 'Shootout' },
       endAmount: { timeLimit: '{n}-minute limit', inningLimit: '{n}-inning limit', shootout: 'Shootout round {n}' },
@@ -345,7 +345,7 @@
     },
     tr: {
       brand: 'Everboard', title: 'Maç sonucu', loading: 'Sonuç yükleniyor', from: 'Gönderen: {name}', gamesCount: '{n} maç',
-      discipline: { '3c': '3 Bant', '4b': '4 Top', straight: 'Serbest', balkline: 'Kadro', '1c': 'Tek Bant' },
+      discipline: { '3c': '3 Bant', '4b': '4 Top', straight: 'Serbest', balkline: 'Balkline', '1c': 'Tek Bant' },
       table: { large: '2,84 m', medium: 'Küçük' }, bank: 'brikol {n} sayı', double: 'Eşli', side: 'Takım {side}', solo: 'Tek başına antrenman',
       end: { stopped: 'Erken bitirildi', timeLimit: 'Süre sınırı', inningLimit: 'Istaka sınırı', shootout: 'Penaltı atışları' },
       endAmount: { timeLimit: 'En fazla {n} dk', inningLimit: 'En fazla {n} ıstaka', shootout: 'Penaltı atışları {n}. tur' },
@@ -375,7 +375,7 @@
     },
     es: {
       brand: 'Everboard', title: 'Resultado de la partida', loading: 'Cargando el resultado', from: 'Enviado por {name}', gamesCount: '{n} partidas',
-      discipline: { '3c': '3 bandas', '4b': '4 bolas', straight: 'Libre', balkline: 'Cuadro', '1c': 'Banda' },
+      discipline: { '3c': '3 bandas', '4b': '4 bolas', straight: 'Libre', balkline: 'Cuadro', '1c': '1 banda' },
       table: { large: '2.84 m', medium: 'Pequeña' }, bank: 'bricol {n} {n|pt|pts}', double: 'Parejas', side: 'Equipo {side}', solo: 'Práctica en solitario',
       end: { stopped: 'Interrumpida', timeLimit: 'Límite de tiempo', inningLimit: 'Límite de entradas', shootout: 'Desempate' },
       endAmount: { timeLimit: 'Máximo {n} min', inningLimit: 'Máximo {n} entradas', shootout: 'Desempate, ronda {n}' },
@@ -405,7 +405,7 @@
     },
     vi: {
       brand: 'Everboard', title: 'Kết quả trận đấu', loading: 'Đang tải kết quả', from: 'Người gửi: {name}', gamesCount: '{n} trận',
-      discipline: { '3c': '3 băng', '4b': '4 bi', straight: 'Phăng', balkline: 'Cadre', '1c': '1 băng' },
+      discipline: { '3c': '3 băng', '4b': '4 bi', straight: 'Phăng (Libre)', balkline: 'Cadre', '1c': '1 băng' },
       table: { large: '2,84 m', medium: 'Bàn nhỏ' }, bank: 'A băng {n} điểm', double: 'Đánh đôi', side: 'Đội {side}', solo: 'Tập một mình',
       end: { stopped: 'Dừng sớm', timeLimit: 'Giới hạn thời gian', inningLimit: 'Giới hạn lượt cơ', shootout: 'Luân lưu' },
       endAmount: { timeLimit: 'Tối đa {n} phút', inningLimit: 'Tối đa {n} lượt cơ', shootout: 'Luân lưu vòng {n}' },
